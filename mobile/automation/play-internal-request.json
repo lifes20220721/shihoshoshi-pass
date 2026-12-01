@@ -1,5 +1,5 @@
 {
-  "enabled": false,
+  "enabled": true,
   "mode": "check",
   "package_name": "com.shihoshoshipass.app",
   "track": "internal",
