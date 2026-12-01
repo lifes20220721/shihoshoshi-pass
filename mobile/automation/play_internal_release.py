@@ -1,10 +1,12 @@
-"""Publish only an owner-authorized internal connection-test bundle; no production track writes."""
+"""Publish only the approved normal v5 bundle to internal; preserve every other track."""
 import argparse
+import io
 import json
 import os
 import re
 from pathlib import Path
 import urllib.parse
+import zipfile
 
 from play_draft_upload import GoogleClient, SafeError, verify_bundle, PUBLISHER, UPLOAD, PACKAGE
 
@@ -13,13 +15,26 @@ def snapshot_other_tracks(tracks):
     return {row['track']: row for row in tracks if row['track'] != 'internal'}
 
 
+def verify_normal_payload(data):
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        try:
+            script = archive.read('base/assets/public/app.js').decode('utf-8')
+        except (KeyError, UnicodeError):
+            raise SafeError('Expected the normal application payload') from None
+    for flag in ('referralTrialEnabled', 'connectionTestEnabled'):
+        if not re.search(r'\b' + flag + r':\s*false\b', script) or re.search(r'\b' + flag + r':\s*true\b', script):
+            raise SafeError('Normal payload must disable connection UI and referral benefits')
+    if 'https://xs968799.xsrv.jp/pass-review' not in script or 'xs366651' in script:
+        raise SafeError('Unexpected reviewer endpoint')
+
+
 def run(config, client):
-    if config.get('package_name') != PACKAGE or config.get('track') != 'internal' or config.get('version_code') != 4:
-        raise SafeError('Only the approved judicial internal version 4 is supported')
-    if config.get('mode') not in ('check', 'publish-internal') or config.get('previous_internal_versions') != ['2']:
+    if config.get('package_name') != PACKAGE or config.get('track') != 'internal' or config.get('version_code') != 5:
+        raise SafeError('Only the approved judicial internal version 5 is supported')
+    if config.get('mode') not in ('check', 'publish-internal') or config.get('previous_internal_versions') != ['4']:
         raise SafeError('Unexpected internal-release request')
-    if config.get('referral_benefits_enabled') is not False:
-        raise SafeError('Referral benefits must remain disabled')
+    if config.get('referral_benefits_enabled') is not False or config.get('connection_test_enabled') is not False or config.get('version_name') != '1.2.0':
+        raise SafeError('Expected normal 1.2.0 with referral benefits and connection UI disabled')
     publish = config['mode'] == 'publish-internal'
     if publish:
         if not re.fullmatch(r'[a-f0-9]{64}', config.get('sha256', '')) or not re.fullmatch(r'[A-Za-z0-9_-]{10,100}', config.get('drive_file_id', '')):
@@ -38,16 +53,19 @@ def run(config, client):
         versions = [str(config['version_code'])]
         existing = next((b for b in bundles if str(b['versionCode']) == versions[0]), None)
         if existing and publish and existing.get('sha256', '').lower() != config['sha256']:
-            raise SafeError('Version 4 is already assigned to another bundle')
+            raise SafeError('Version 5 is already assigned to another bundle')
         already = len(releases) == 1 and releases[0].get('status') == 'completed' and releases[0].get('versionCodes') == versions
         previous_ok = len(releases) == 1 and releases[0].get('status') == 'completed' and releases[0].get('versionCodes') == config['previous_internal_versions']
         if not already and not previous_ok:
-            raise SafeError('The internal release is not the expected completed version 2; no changes committed')
-        if not existing and any(int(b['versionCode']) >= config['version_code'] for b in bundles):
+            raise SafeError('The internal release is not the expected completed version 4; no changes committed')
+        all_versions = [int(b['versionCode']) for b in bundles] + [int(v) for t in tracks for r in t.get('releases', []) for v in r.get('versionCodes', [])]
+        if not existing and any(v >= config['version_code'] for v in all_versions):
             raise SafeError('A newer version code already exists; no changes committed')
         result = {'package': PACKAGE, 'internal_versions': [r.get('versionCodes', []) for r in releases],
                   'internal_statuses': [r.get('status') for r in releases],
                   'registered_version_codes': [b['versionCode'] for b in bundles],
+                  'highest_observed_version_code': max(all_versions, default=0),
+                  'non_internal_track_names': sorted(others),
                   'production_track_written': False, 'changes_committed': False}
         if not publish:
             return result
@@ -57,14 +75,15 @@ def run(config, client):
             return dict(result, already_available=True)
         data = client.request('GET', 'https://www.googleapis.com/drive/v3/files/' + config['drive_file_id'] + '?alt=media', raw=True)
         verify_bundle(data, config)
+        verify_normal_payload(data)
         if not existing:
             uploaded = client.request('POST', UPLOAD + '/edits/' + urllib.parse.quote(edit, safe='') + '/bundles?uploadType=media', data, raw=True)
             if isinstance(uploaded, bytes):
                 uploaded = json.loads(uploaded)
             if int(uploaded.get('versionCode', -1)) != config['version_code'] or uploaded.get('sha256', '').lower() != config['sha256']:
                 raise SafeError('Uploaded version or checksum mismatch')
-        release = {'name': '司法書士PASS 内部テスト v4 - 接続確認', 'versionCodes': versions, 'status': 'completed',
-                   'releaseNotes': [{'language': 'ja-JP', 'text': '行政書士PASSへのGoogle Playリンクと、旧サーバーからの時刻取得を確認する内部テスト版です。紹介特典は無効です。'}]}
+        release = {'name': '司法書士PASS 1.2.0 - 通常設定の内部テスト', 'versionCodes': versions, 'status': 'completed',
+                   'releaseNotes': [{'language': 'ja-JP', 'text': '通常設定の動作確認版です。接続確認の内部テスト画面を非表示にしました。審査用アクセス、教材、購入・復元を維持し、紹介特典は無効です。'}]}
         client.request('PUT', base + '/tracks/internal', {'track': 'internal', 'releases': [release]})
         updated = client.request('GET', base + '/tracks').get('tracks', [])
         if snapshot_other_tracks(updated) != others:
@@ -86,11 +105,18 @@ def run(config, client):
             omitted_unsupported_flag = True
         edit = None
         edit = client.request('POST', PUBLISHER + '/edits', {})['id']
-        checked = client.request('GET', PUBLISHER + '/edits/' + urllib.parse.quote(edit, safe='') + '/tracks').get('tracks', [])
+        readback_base = PUBLISHER + '/edits/' + urllib.parse.quote(edit, safe='')
+        checked = client.request('GET', readback_base + '/tracks').get('tracks', [])
+        checked_bundles = client.request('GET', readback_base + '/bundles').get('bundles', [])
+        checked_bundle = next((b for b in checked_bundles if str(b['versionCode']) == versions[0]), None)
         current = next((row for row in checked if row['track'] == 'internal'), {}).get('releases', [])
         if snapshot_other_tracks(checked) != others or len(current) != 1 or current[0].get('status') != 'completed' or current[0].get('versionCodes') != versions:
             raise SafeError('Commit returned but release readback differs; inspect Play Console')
+        if not checked_bundle or checked_bundle.get('sha256', '').lower() != config['sha256']:
+            raise SafeError('Committed bundle checksum readback differs; inspect Play Console')
         return dict(result, changes_committed=True, internal_versions=[versions], internal_statuses=['completed'],
+                    registered_version_codes_after=[b['versionCode'] for b in checked_bundles],
+                    bundle_sha256_verified=True, non_internal_tracks_unchanged=True,
                     unsupported_review_flag_omitted=omitted_unsupported_flag)
     finally:
         if edit:

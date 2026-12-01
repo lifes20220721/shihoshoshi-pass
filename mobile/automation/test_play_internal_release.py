@@ -1,4 +1,6 @@
 import copy
+import hashlib
+import zipfile
 import json
 import io
 import urllib.error
@@ -12,9 +14,9 @@ class FakeGoogle:
     def __init__(self, config, data):
         self.config, self.data = config, data
         self.calls = []
-        self.bundles = [{'versionCode': 2, 'sha256': '2' * 64}]
+        self.bundles = [{'versionCode': 4, 'sha256': '4' * 64}]
         self.tracks = [{'track': 'production', 'releases': []}, {'track': 'internal', 'releases': [
-            {'name': 'internal v2', 'versionCodes': ['2'], 'status': 'completed'}]}]
+            {'name': 'internal v4', 'versionCodes': ['4'], 'status': 'completed'}]}]
         self.edited = copy.deepcopy(self.tracks)
         self.fail_commit = False
         self.unsupported_flag = False
@@ -32,7 +34,7 @@ class FakeGoogle:
         if method == 'GET' and 'drive/v3/files/' in url:
             return self.data
         if method == 'POST' and '/bundles?uploadType=media' in url:
-            row = {'versionCode': 4, 'sha256': self.config['sha256']}
+            row = {'versionCode': 5, 'sha256': self.config['sha256']}
             self.bundles.append(row)
             return json.dumps(row).encode()
         if method == 'PUT' and url.endswith('/tracks/internal'):
@@ -60,9 +62,14 @@ class FakeGoogle:
 class InternalReleaseTests(unittest.TestCase):
     def setUp(self):
         self.data, self.config = fixture()
-        self.config.update(version_code=4, package_name=module.PACKAGE, track='internal',
-                           mode='publish-internal', previous_internal_versions=['2'],
+        self.config.update(version_code=5, version_name='1.2.0', connection_test_enabled=False, package_name=module.PACKAGE, track='internal',
+                           mode='publish-internal', previous_internal_versions=['4'],
                            referral_benefits_enabled=False)
+        buffer = io.BytesIO(self.data)
+        with zipfile.ZipFile(buffer, 'a') as archive:
+            archive.writestr('base/assets/public/app.js', 'referralTrialEnabled: false, connectionTestEnabled: false; https://xs968799.xsrv.jp/pass-review')
+        self.data = buffer.getvalue()
+        self.config.update(size=len(self.data), sha256=hashlib.sha256(self.data).hexdigest())
         self.client = FakeGoogle(self.config, self.data)
 
     def test_internal_only_publish_and_readback(self):
@@ -88,7 +95,7 @@ class InternalReleaseTests(unittest.TestCase):
         self.assertFalse(any(method == 'PUT' for method, _, _ in self.client.calls))
 
     def test_wrong_bundle_hash_stops(self):
-        self.client.bundles.append({'versionCode': 4, 'sha256': '0' * 64})
+        self.client.bundles.append({'versionCode': 5, 'sha256': '0' * 64})
         with self.assertRaises(module.SafeError):
             module.run(self.config, self.client)
         self.assertFalse(any(method == 'PUT' for method, _, _ in self.client.calls))
@@ -108,8 +115,8 @@ class InternalReleaseTests(unittest.TestCase):
         self.assertTrue(commits[0].endswith('?changesNotSentForReview=true'))
 
     def test_retry_same_registered_release_is_idempotent(self):
-        self.client.bundles.append({'versionCode': 4, 'sha256': self.config['sha256']})
-        self.client.tracks[1]['releases'][0]['versionCodes'] = ['4']
+        self.client.bundles.append({'versionCode': 5, 'sha256': self.config['sha256']})
+        self.client.tracks[1]['releases'][0]['versionCodes'] = ['5']
         result = module.run(self.config, self.client)
         self.assertTrue(result['already_available'])
         self.assertFalse(any(method == 'PUT' for method, _, _ in self.client.calls))
@@ -125,11 +132,41 @@ class InternalReleaseTests(unittest.TestCase):
         self.assertEqual(self.client.tracks[0]['releases'], [])
 
     def test_referral_or_production_request_rejected(self):
-        for key, value in [('referral_benefits_enabled', True), ('track', 'production')]:
+        for key, value in [('referral_benefits_enabled', True), ('connection_test_enabled', True),
+                           ('version_name', '1.2.0-internal'), ('track', 'production'), ('track', 'alpha')]:
             config = dict(self.config, **{key: value})
             with self.assertRaises(module.SafeError):
                 module.run(config, self.client)
         self.assertEqual(self.client.calls, [])
+
+    def test_connection_ui_in_actual_bundle_stops_before_track_write(self):
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, 'w') as archive:
+            with zipfile.ZipFile(io.BytesIO(self.data)) as original:
+                for name in original.namelist():
+                    body = original.read(name)
+                    if name.endswith('/app.js'):
+                        body = body.replace(b'connectionTestEnabled: false', b'connectionTestEnabled: true')
+                    archive.writestr(name, body)
+        self.client.data = data.getvalue()
+        self.config.update(size=len(self.client.data), sha256=hashlib.sha256(self.client.data).hexdigest())
+        with self.assertRaisesRegex(module.SafeError, 'disable connection UI'):
+            module.run(self.config, self.client)
+        self.assertFalse(any(method == 'PUT' for method, _, _ in self.client.calls))
+
+    def test_newer_closed_track_version_stops_before_upload(self):
+        self.client.tracks.append({'track':'alpha', 'releases':[{'versionCodes':['6'], 'status':'draft'}]})
+        with self.assertRaisesRegex(module.SafeError, 'newer version code'):
+            module.run(self.config, self.client)
+        self.assertFalse(any(method == 'PUT' or '/bundles?upload' in url for method, url, _ in self.client.calls))
+
+    def test_existing_alpha_track_is_preserved(self):
+        alpha = {'track':'alpha', 'releases':[]}
+        self.client.tracks.append(copy.deepcopy(alpha))
+        result = module.run(self.config, self.client)
+        self.assertEqual(self.client.tracks[-1], alpha)
+        self.assertTrue(result['non_internal_tracks_unchanged'])
+        self.assertTrue(result['bundle_sha256_verified'])
 
     def test_google_error_hint_is_bounded_and_does_not_log_message(self):
         for message, expected in [('The query parameter changesNotSentForReview must not be set.', True),

@@ -1,0 +1,68 @@
+name: Build normal Android AAB
+on:
+  pull_request:
+    paths: ['mobile/normal-release.json', 'mobile/scripts/configure-normal-build.mjs', 'mobile/scripts/prepare-normal-android.mjs', 'mobile/scripts/verify-normal-web.mjs', '.github/workflows/android-normal-aab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - run: npm ci
+      - run: node scripts/fetch-sources.mjs
+      - run: npm test
+      - name: Build normal payload and test reviewer flow
+        run: |
+          node scripts/configure-normal-build.mjs
+          npm run build
+          node tests/reviewer-ui.cjs
+          node scripts/verify-normal-web.mjs
+      - run: npm run native -- shihoshoshi android
+      - run: node scripts/prepare-normal-android.mjs
+      - run: bash native/shihoshoshi/android/gradlew --no-daemon --console=plain -p native/shihoshoshi/android bundleRelease
+      - name: Collect unsigned bundle and provenance
+        run: |
+          mkdir -p out/normal-v5
+          cp native/shihoshoshi/android/app/build/outputs/bundle/release/app-release.aab out/normal-v5/unsigned.aab
+          cp native/shihoshoshi/android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml out/normal-v5/AndroidManifest.xml
+          cp apps.json review-access.public.json normal-release.json out/normal-v5/
+          tar -czf out/normal-v5/built-web-assets.tar.gz -C dist/shihoshoshi .
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          release = json.loads(Path('normal-release.json').read_text())
+          Path('out/normal-v5/build-provenance.json').write_text(json.dumps({
+            'repository':'lifes20220721/shihoshoshi-pass',
+            'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+            **release, 'released':False,
+            'purpose':'Normal build; authorized distribution to internal test only'
+          },indent=2)+'\n')
+          PY
+          cd out/normal-v5
+          sha256sum unsigned.aab AndroidManifest.xml apps.json review-access.public.json normal-release.json built-web-assets.tar.gz build-provenance.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shihoshoshi-normal-v5-unsigned
+          path: mobile/out/normal-v5/
+          if-no-files-found: error
+          retention-days: 30
