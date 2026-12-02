@@ -1,5 +1,8 @@
 name: Build normal Android AAB
 on:
+  push:
+    branches: ['codex/store-apps-preparation']
+    paths: ['mobile/normal-release.json', 'mobile/scripts/configure-normal-build.mjs', 'mobile/scripts/prepare-normal-android.mjs', 'mobile/scripts/verify-normal-web.mjs', '.github/workflows/android-normal-aab.yml']
   pull_request:
     paths: ['mobile/normal-release.json', 'mobile/scripts/configure-normal-build.mjs', 'mobile/scripts/prepare-normal-android.mjs', 'mobile/scripts/verify-normal-web.mjs', '.github/workflows/android-normal-aab.yml']
   workflow_dispatch:
