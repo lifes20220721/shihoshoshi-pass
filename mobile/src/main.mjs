@@ -9,6 +9,7 @@ import {Billing} from './billing.mjs';
 import {ReviewerAccess,canStudy} from './reviewer-access.mjs';
 import {ReferralAccess} from './referral-trial.mjs';
 import {checkServerClock, clockEndpoint} from './connection-test.mjs';
+import {openRelatedPlayPage} from './store-links.mjs';
 import {exportBackup, validateBackup, restoreBackup, allowedKey} from './backup.mjs';
 import config from 'app-config';
 import sample from 'sample-data';
@@ -48,7 +49,9 @@ function home() {
     const storeUrl = new URL('https://play.google.com/store/apps/details');
     storeUrl.searchParams.set('id',related.id);
     storeUrl.searchParams.set('referrer',referrer.toString());
-    action('relatedApp',()=>openExternal(storeUrl.href));
+    action('relatedApp',()=>openRelatedPlayPage(storeUrl.href, {
+      native, platform:Capacitor.getPlatform(), plugin:registerPlugin('PassStoreLinks'), openExternal
+    }));
   }
   const referralStatus = referralEnabled ? referral.status : null;
   if (referralStatus?.active) {

@@ -4,7 +4,7 @@ import {validateReviewConfig} from '../src/reviewer-access.mjs';
 const root = new URL('../', import.meta.url);
 const release = JSON.parse(fs.readFileSync(new URL('normal-release.json', root)));
 const config = JSON.parse(fs.readFileSync(new URL('review-access.public.json', root)));
-if (release.package !== 'com.shihoshoshipass.app' || release.versionCode !== 5 ||
+if (release.package !== 'com.shihoshoshipass.app' || release.versionCode !== 6 ||
     release.versionName !== '1.2.0' || release.referralTrialEnabled !== false ||
     release.connectionTestEnabled !== false) throw Error('Unexpected approved normal release');
 const review = config.shihoshoshi?.reviewAccess;

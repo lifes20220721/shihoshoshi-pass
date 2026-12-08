@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 const root = new URL('../', import.meta.url);
 const release = JSON.parse(fs.readFileSync(new URL('normal-release.json', root)));
-if (release.package !== 'com.shihoshoshipass.app' || release.versionCode !== 5 ||
+if (release.package !== 'com.shihoshoshipass.app' || release.versionCode !== 6 ||
     release.versionName !== '1.2.0' || release.referralTrialEnabled !== false ||
     release.connectionTestEnabled !== false) throw Error('Unexpected approved normal release');
 const file = new URL('native/shihoshoshi/android/app/build.gradle', root);

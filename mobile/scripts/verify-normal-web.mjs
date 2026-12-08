@@ -7,7 +7,7 @@ for (const flag of ['referralTrialEnabled', 'connectionTestEnabled']) {
   }
 }
 for (const marker of ['https://xs968799.xsrv.jp/pass-review', 'com.gyoseishoshipass.app',
-  'shihoshoshi_premium', 'shihoshoshi_subscription', 'play_reviewer', 'Ed25519']) {
+  'shihoshoshi_premium', 'shihoshoshi_subscription', 'play_reviewer', 'Ed25519', 'PassStoreLinks']) {
   if (!script.includes(marker)) throw Error('Missing unchanged feature: ' + marker);
 }
 if (script.includes('xs366651')) throw Error('Unexpected server');

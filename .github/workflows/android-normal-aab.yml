@@ -2,9 +2,9 @@ name: Build normal Android AAB
 on:
   push:
     branches: ['codex/store-apps-preparation']
-    paths: ['mobile/normal-release.json', 'mobile/scripts/configure-normal-build.mjs', 'mobile/scripts/prepare-normal-android.mjs', 'mobile/scripts/verify-normal-web.mjs', '.github/workflows/android-normal-aab.yml']
+    paths: ['mobile/src/**', 'mobile/android-templates/**', 'mobile/scripts/native.mjs', 'mobile/tests/store-links*', 'mobile/tests/jvm/**', 'mobile/normal-release.json', 'mobile/scripts/configure-normal-build.mjs', 'mobile/scripts/prepare-normal-android.mjs', 'mobile/scripts/verify-normal-web.mjs', '.github/workflows/android-normal-aab.yml']
   pull_request:
-    paths: ['mobile/normal-release.json', 'mobile/scripts/configure-normal-build.mjs', 'mobile/scripts/prepare-normal-android.mjs', 'mobile/scripts/verify-normal-web.mjs', '.github/workflows/android-normal-aab.yml']
+    paths: ['mobile/src/**', 'mobile/android-templates/**', 'mobile/scripts/native.mjs', 'mobile/tests/store-links*', 'mobile/tests/jvm/**', 'mobile/normal-release.json', 'mobile/scripts/configure-normal-build.mjs', 'mobile/scripts/prepare-normal-android.mjs', 'mobile/scripts/verify-normal-web.mjs', '.github/workflows/android-normal-aab.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,6 +34,7 @@ jobs:
       - run: npm ci
       - run: node scripts/fetch-sources.mjs
       - run: npm test
+      - run: python3 tests/jvm/test_store_links.py
       - name: Build normal payload and test reviewer flow
         run: |
           node scripts/configure-normal-build.mjs
@@ -45,27 +46,27 @@ jobs:
       - run: bash native/shihoshoshi/android/gradlew --no-daemon --console=plain -p native/shihoshoshi/android bundleRelease
       - name: Collect unsigned bundle and provenance
         run: |
-          mkdir -p out/normal-v5
-          cp native/shihoshoshi/android/app/build/outputs/bundle/release/app-release.aab out/normal-v5/unsigned.aab
-          cp native/shihoshoshi/android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml out/normal-v5/AndroidManifest.xml
-          cp apps.json review-access.public.json normal-release.json out/normal-v5/
-          tar -czf out/normal-v5/built-web-assets.tar.gz -C dist/shihoshoshi .
+          mkdir -p out/normal-v6
+          cp native/shihoshoshi/android/app/build/outputs/bundle/release/app-release.aab out/normal-v6/unsigned.aab
+          cp native/shihoshoshi/android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml out/normal-v6/AndroidManifest.xml
+          cp apps.json review-access.public.json normal-release.json out/normal-v6/
+          tar -czf out/normal-v6/built-web-assets.tar.gz -C dist/shihoshoshi .
           python - <<'PY'
           import json, subprocess
           from pathlib import Path
           release = json.loads(Path('normal-release.json').read_text())
-          Path('out/normal-v5/build-provenance.json').write_text(json.dumps({
+          Path('out/normal-v6/build-provenance.json').write_text(json.dumps({
             'repository':'lifes20220721/shihoshoshi-pass',
             'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
             **release, 'released':False,
             'purpose':'Normal build; authorized distribution to internal test only'
           },indent=2)+'\n')
           PY
-          cd out/normal-v5
+          cd out/normal-v6
           sha256sum unsigned.aab AndroidManifest.xml apps.json review-access.public.json normal-release.json built-web-assets.tar.gz build-provenance.json > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
-          name: shihoshoshi-normal-v5-unsigned
-          path: mobile/out/normal-v5/
+          name: shihoshoshi-normal-v6-unsigned
+          path: mobile/out/normal-v6/
           if-no-files-found: error
           retention-days: 30

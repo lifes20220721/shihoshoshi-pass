@@ -27,12 +27,21 @@ if(platform==='android') {
   const javaRoot=path.join(dir,'android/app/src/main/java');
   const pluginDir=path.join(javaRoot,'com/pass/shared');fs.mkdirSync(pluginDir,{recursive:true});
   fs.copyFileSync(path.join(root,'android-templates/ReferralPlugin.java'),path.join(pluginDir,'ReferralPlugin.java'));
+  for (const file of ['StoreLinksPlugin.java','StorePageLauncher.java']) {
+    fs.copyFileSync(path.join(root,'android-templates',file),path.join(pluginDir,file));
+  }
   const activity=path.join(javaRoot,...app.bundleId.split('.'),'MainActivity.java');
   let activitySource=fs.readFileSync(activity,'utf8');
   if(!activitySource.includes('registerPlugin(com.pass.shared.ReferralPlugin.class)')) {
     const original='public class MainActivity extends BridgeActivity {}';
     if(!activitySource.includes(original))throw Error('Unexpected MainActivity; register referral plugin manually');
     activitySource=activitySource.replace(original,'public class MainActivity extends BridgeActivity {\n    @Override public void onCreate(android.os.Bundle state) {\n        registerPlugin(com.pass.shared.ReferralPlugin.class);\n        super.onCreate(state);\n    }\n}');
+    fs.writeFileSync(activity,activitySource);
+  }
+  if(!activitySource.includes('registerPlugin(com.pass.shared.StoreLinksPlugin.class)')) {
+    const marker='registerPlugin(com.pass.shared.ReferralPlugin.class);';
+    if(!activitySource.includes(marker))throw Error('Unexpected native plugin registration');
+    activitySource=activitySource.replace(marker,marker+'\n        registerPlugin(com.pass.shared.StoreLinksPlugin.class);');
     fs.writeFileSync(activity,activitySource);
   }
   const gradle=path.join(dir,'android/app/build.gradle');let gradleSource=fs.readFileSync(gradle,'utf8');

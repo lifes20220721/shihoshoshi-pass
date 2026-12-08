@@ -3,15 +3,11 @@
   "mode": "check",
   "package_name": "com.shihoshoshipass.app",
   "track": "internal",
-  "version_code": 5,
+  "version_code": 6,
   "previous_internal_versions": [
-    "4"
+    "5"
   ],
   "referral_benefits_enabled": false,
   "version_name": "1.2.0",
-  "connection_test_enabled": false,
-  "drive_file_id": "1oKrYJ6OF7CrsF4_jPPv2_p5kO4QQf0iw",
-  "sha256": "d3aeeeb0c3009cc97564239c740719e02598d2970d0a3203c13ec82cad9b454a",
-  "size": 7230177,
-  "source_commit": "65fb1cb91d788f9ba236a7ea7985a56149ae246f"
+  "connection_test_enabled": false
 }
