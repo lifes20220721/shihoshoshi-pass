@@ -23,3 +23,16 @@
 既存アプリはアンインストールせずPlayから更新する。versionNameは1.2.0のままなので、Play Consoleやアプリ情報の詳細にあるversionCode 6も確認する。
 関連ボタンからPlayストアアプリの行政書士PASS詳細ページが開くことを実機で確認する。表示可否はそのPlayアカウントの参加資格・配信地域にも依存する。
 同じAABを後からクローズドテストへ選択できるよう署名後のファイルを固定する。今回、クローズドテストの作成・審査送信・製品版配信・PRマージ・XServer/DNS/SSL変更は行わない。
+
+## 配信結果（2026-12-08）
+
+- CI run [47986828931](https://github.com/lifes20220721/shihoshoshi-pass/actions/runs/47986828931) 成功。source commit `5fcadbb9389fc067b77385b79d9faa3f3093a825`。
+- 添付で受領したCI成果物ZIPは7,771,347バイト、SHA-256 `0014ba825e66c4fba25624a0a66c68cce51ae2adfca501447287ec99519b32bd`。8ファイル・SHA256SUMS・provenance・実AABマニフェストを照合した。
+- 署名済みAABは7,232,037バイト、SHA-256 `875835ceb692299d9f361a7a1055184cfe1d76a10ff7679ef1cea71ed83f32df`。アップロード証明書SHA-256 `0b9702d3ea6853d3c867fee29272e10cccd52354cf2bdfbe85a37e1c9f23b5cd` は既存と一致。署名検証合格、署名によるアプリペイロード変更なし。
+- 教材40ファイルはv4とバイト一致。CI Web資産45件がAABと一致。課金・審査用の公開設定は従来どおり、両フラグfalse。新ネイティブプラグイン・遷移ヘルパーはDEXに存在。
+- Nodeテスト10ファイル、配信Pythonテスト82件、実Javaヘルパー6シナリオ、ビルド済み審査UIフロー、Android bundleReleaseが合格。
+- [内部テスト配信run 47994530719](https://github.com/lifes20220721/shihoshoshi-pass/actions/runs/47994530719) 成功。配信直前の最大コードは5。新しいeditでのAPI読み戻しでinternal=6・completed、署名済みAABのハッシュ一致、alpha/beta/production不変を確認。
+- GoogleがchangesNotSentForReviewパラメーターを明示的に拒否したため、internalだけのeditと他トラック不変を再確認して、非対応パラメーターを省略した。クローズドテストの作成・審査送信操作・製品版への書き込みは実行していない。
+- 配信要求はこの記録と同じコミットでenabled=false／mode=checkへ戻す。PR #1は下書き、未マージ。XServer/DNS/SSLは変更していない。
+- [固定した署名済みAAB](https://drive.google.com/file/d/1rBbPxhoTnv7ACuCCg3bUk95R_F0psm1f/view) は所有者と既存配信サービスアカウントのreaderだけに共有。詳細は `ANDROID-STORE-LINK-V6-RESULT.json`。
+- 実機でのPlayページ表示は未確認。利用者はアンインストールせずGoogle Playから更新し、関連ボタンがPlayストアアプリで行政書士PASSを開くことを確認する。同じAABを後でAlphaに使う判断は利用者の実機確認後。

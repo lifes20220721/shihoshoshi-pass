@@ -1,0 +1,66 @@
+{
+  "file": "/workspace/shihoshoshi-pass-normal-v6.aab",
+  "package": "com.shihoshoshipass.app",
+  "versionCode": 6,
+  "versionName": "1.2.0",
+  "sourceCommit": "5fcadbb9389fc067b77385b79d9faa3f3093a825",
+  "ciRun": 47986828931,
+  "size": 7232037,
+  "sha256": "875835ceb692299d9f361a7a1055184cfe1d76a10ff7679ef1cea71ed83f32df",
+  "uploadCertificateSha256": "0b9702d3ea6853d3c867fee29272e10cccd52354cf2bdfbe85a37e1c9f23b5cd",
+  "signatureVerified": true,
+  "unchangedStudyFilesComparedToV4": 40,
+  "ciWebAssetsMatched": 45,
+  "billingAndReviewerPublicConfigUnchanged": true,
+  "referralBenefitsEnabled": false,
+  "connectionTestEnabled": false,
+  "privateFilesIncluded": false,
+  "playInternalDelivered": true,
+  "actualBundleManifestVerified": true,
+  "signedPayloadUnchanged": true,
+  "unsignedArtifactSha256": "0014ba825e66c4fba25624a0a66c68cce51ae2adfca501447287ec99519b32bd",
+  "tests": {
+    "nodeTestFilesPassed": 10,
+    "deploymentPythonTestsPassed": 82,
+    "nativeJavaScenariosPassed": 6,
+    "androidBundleRelease": "success",
+    "reviewerBuiltUi": "passed",
+    "nativeDevicePlayPage": "pending user verification"
+  },
+  "driveFileId": "1rBbPxhoTnv7ACuCCg3bUk95R_F0psm1f",
+  "deliveryRun": 47994530719,
+  "deliveryRequestCommit": "a2778db6331ff4f86de50c799a70c888619f8dc5",
+  "playReadback": {
+    "package": "com.shihoshoshipass.app",
+    "internal_versions": [
+      [
+        "6"
+      ]
+    ],
+    "internal_statuses": [
+      "completed"
+    ],
+    "registered_version_codes": [
+      1,
+      5
+    ],
+    "highest_observed_version_code": 5,
+    "non_internal_track_names": [
+      "alpha",
+      "beta",
+      "production"
+    ],
+    "production_track_written": false,
+    "changes_committed": true,
+    "registered_version_codes_after": [
+      1,
+      6
+    ],
+    "bundle_sha256_verified": true,
+    "non_internal_tracks_unchanged": true,
+    "unsupported_review_flag_omitted": true
+  },
+  "deliveryRequestDisabled": true,
+  "prDraft": true,
+  "prMerged": false
+}
