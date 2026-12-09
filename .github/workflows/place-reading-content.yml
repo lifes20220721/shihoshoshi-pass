@@ -1,0 +1,63 @@
+name: Place approved judicial reading content
+on:
+  push:
+    branches: [codex/store-apps-preparation]
+    paths: ['scripts/reading-placement-request.json', 'scripts/place-reading-content.py', 'tests/test_reading_placement.py', '.github/workflows/place-reading-content.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: judicial-xs968799-reading-placement
+  cancel-in-progress: false
+jobs:
+  place:
+    if: github.repository == 'lifes20220721/shihoshoshi-pass' && github.ref == 'refs/heads/codex/store-apps-preparation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test backup, path restrictions, order and rollback
+        run: python -m unittest discover -s tests -p 'test_reading_placement.py' -v
+      - id: request
+        name: Inspect exact deployment request
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          request=json.loads(Path('scripts/reading-placement-request.json').read_text())
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+              output.write('enabled='+str(request.get('enabled') is True).lower()+'\n')
+          PY
+      - name: Back up outside public_html and place only the 19 approved files
+        if: steps.request.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          XSERVER_XS968799_FTP_PASSWORD: ${{ secrets.XSERVER_XS968799_FTP_PASSWORD }}
+        run: python scripts/place-reading-content.py --request scripts/reading-placement-request.json --output reading-placement-result.json
+      - name: Verify every public file over HTTPS
+        if: steps.request.outputs.enabled == 'true'
+        run: python scripts/verify-xserver-release.py reading-placement-candidate/release/manifest.json --output reading-placement-https.json
+      - name: Install browser verification tools
+        if: steps.request.outputs.enabled == 'true'
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Verify live pages, assets, both hosts and auth health
+        if: steps.request.outputs.enabled == 'true'
+        run: node tests/reading-live.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: judicial-reading-placement-${{ github.run_id }}
+          path: |
+            reading-placement-result.json
+            reading-placement-https.json
+            reading-placement-live.json
+            reading-placement-candidate/release/manifest.json
+          if-no-files-found: ignore

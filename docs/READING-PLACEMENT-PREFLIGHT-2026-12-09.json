@@ -1,0 +1,43 @@
+{
+  "sourceCommit": "546c422241a54b6a57593e7772a38e212188e3ba",
+  "ciRun": 48194168045,
+  "artifactId": 16231659595,
+  "archiveSha256": "eae0cdcca264bf2db686b7b9a94eadb7f0f959787945b07519d5b7e9fa72f68c",
+  "archiveBytes": 15183806,
+  "targetServer": "xs968799",
+  "targetFtpHost": "sv17319.xserver.jp",
+  "targetDocumentRoot": "/home/xs968799/shihoshoshipass.com/public_html/",
+  "checkedAtUtc": "2026-12-09T05:29:25.197569+00:00",
+  "serverFilesWritten": false,
+  "backupCreated": false,
+  "dnsOrSslChanged": false,
+  "artifactVerified": true,
+  "sourceDirty": false,
+  "manifestFiles": 95,
+  "serverIpv4": [
+    "85.131.200.80"
+  ],
+  "publicIpv4": [
+    "85.131.200.80"
+  ],
+  "wwwIpv4": [
+    "85.131.200.80"
+  ],
+  "protectedFiles": 76,
+  "protectedMatched": 76,
+  "protectedDifferences": [],
+  "newPathConflicts": [],
+  "unchangedFilesMatch": true,
+  "ftpCredentialConfigured": false,
+  "healthz": {
+    "status": 200,
+    "ok": true
+  },
+  "readyForAuthenticatedBackup": true,
+  "preflightRun": 48236377715,
+  "preflightCodeCommit": "2df1d5dcf21f8eac3208a180d157ec75ecd527b0",
+  "ftpDocumentRootAuthenticated": false,
+  "placementRequestEnabled": false,
+  "blockingIssue": "Dedicated old-server FTP credential is absent from lifes20220721/shihoshoshi-pass. Existing sister-repository workflows are not reused because they target both sites. No server files or backups were written.",
+  "nextStep": "User configures XSERVER_XS968799_FTP_PASSWORD directly in the judicial repository Actions secrets without sending its value in chat; then retry authenticated preflight/backup/placement."
+}
