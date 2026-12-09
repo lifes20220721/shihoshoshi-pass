@@ -1,7 +1,7 @@
 name: Verify learning app
 on:
   push:
-    branches: [main]
+    branches: [main, codex/store-apps-preparation]
   pull_request:
 permissions:
   contents: read
