@@ -22,7 +22,7 @@ GitHubでソースを管理し、検証済みの同一コミットから配布�
 
 1. 対象コミットからチェックアウトし、Webの対象ファイルを編集する。既存の問題ID・配列順・localStorageキーを維持する。
 2. アイコンを変える場合は `app-icons/` を編集する。`index.html`、`manifest.webmanifest`、`scripts/prepare-release.cjs` の参照も揃える。XServerの `/icons/` はApache共通領域と衝突するため、現行公開版では使わない。
-3. 公開ファイルを追加する場合は `scripts/xserver-files.json` の明示リストも更新する。教材JS/CSSの追加時は `scripts/assets.json` も更新する。過去のHTMLや `mobile/` 全体をそのまま公開しない。
+3. 公開ファイルを追加する場合は `scripts/xserver-files.json` の明示リストも更新する。教材JS/CSSの追加時は `scripts/assets.json` も更新する。読み物ページは `scripts/reading-pages.json` にも登録し、本文更新がキャッシュ名へ反映されるようにする。過去のHTMLや `mobile/` 全体をそのまま公開しない。
 4. 次を実行する。依存するツールはNode.js 18以上、Python 3、Git。ブラウザテストにはPlaywrightとChromiumも必要。
 
    ```sh
@@ -39,7 +39,7 @@ GitHubでソースを管理し、検証済みの同一コミットから配布�
 
 `npm run package:xserver` はローカルファイルの作成だけを行う。FTPやHTTP書き込み機能はない。
 
-- `release/xserver/site/`: 公開するファイルだけ。現在78件。
+- `release/xserver/site/`: 公開するファイルだけ。読み物追加候補では95件（本番への配置は未実施）。
 - `release/xserver/shihoshoshi-pass.zip`: 上記と同じファイル。`public_html/` の中にZIP階層がもう1段増えない構成。
 - `release/xserver/manifest.json`: 元コミット、作業ツリーの変更有無、全ファイルのサイズ・SHA-256。
 
@@ -59,7 +59,7 @@ CIの `Verify learning app` は同じ検証とZIP作成を行い、`shihoshoshi-
 
 1. 証明書検証付きFTPSなど、利用者が管理する接続方法でxs968799に接続する。パスワードをソース・ログ・チャットへ記載しない。
 2. 非公開の `/home/xs968799/.pass-placement/<日時>-<コミット先頭>/` を新規の作業単位にする。公開フォルダ外へ、変更前の対象ファイル・存在一覧・SHA-256を保存する。過去のバックアップは上書きしない。
-3. 初回は78件全体をバックアップ対象とする。新規追加ファイルは「元は存在しない」と記録する。バックアップを読み戻してハッシュを照合し、復元可能と確認してから転送する。
+3. 初回は当該リリースの管理対象全体をバックアップ対象とする。新規追加ファイルは「元は存在しない」と記録する。バックアップを読み戻してハッシュを照合し、復元可能と確認してから転送する。
 4. ZIPは端末または非公開の作業領域で展開し、manifestと照合する。`site/` の内容だけを配置先へ転送する。ZIPやmanifestを公開フォルダへ置かない。
 5. 教材・JS・CSS・`app-icons/` を先に、manifestとHTMLを後に、`service-worker.js` を最後に反映する。サービスワーカーは全キャッシュ対象を取得できた後に切り替わる。
 6. 配置先のファイルを読み戻し、manifest全件とSHA-256を比較する。管理対象外ファイルやサーバー上に残る旧 `icons/` は削除しない。
@@ -93,5 +93,7 @@ Webの配信元が切り替わっている状況では、現在のDNSとHTTP応�
 5. Web内容の更新失敗に対する切り戻しではDNSやSSLを変更しない。ブラウザの学習履歴、RevenueCat、審査用アカウント、署名鍵、SQLiteにも触れない。
 
 ## 今回の照合記録
+
+2026-12-09の読み物追加候補は [配置差分・手順](READING-CONTENT-DEPLOY.md) と [出典確認記録](READING-CONTENT-SOURCES-2026-12-09.json) を参照。新規17件・更新2件を準備し、本番配置は行っていない。以下の78件照合は過去の記録である。
 
 [2026-11-25の照合結果](XSERVER-AUDIT-2026-11-25.json)を参照。ライブ78件は前回配置の実効内容と全件一致。今回の配布候補はライブと77件が同一で、サービスワーカー1件は正しい生成手順によるキャッシュ名の更新だけが差分。本番への転送は行っていない。

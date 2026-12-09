@@ -5,8 +5,8 @@
   "description": "司法書士PASS — static JavaScript learning application",
   "scripts": {
     "prepare:release": "node scripts/prepare-release.cjs",
-    "test": "node tests/content.cjs && node tests/resume.cjs",
-    "test:browser": "node tests/browser.cjs",
+    "test": "node tests/content.cjs && node tests/resume.cjs && node tests/guides.cjs",
+    "test:browser": "node tests/browser.cjs && node tests/guides-browser.cjs",
     "package:xserver": "node scripts/package-xserver.cjs"
   },
   "engines": {

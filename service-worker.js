@@ -1,11 +1,12 @@
 'use strict';
 // Generated service-worker.js is committed for direct GitHub Pages hosting.
 const CACHE_PREFIX = 'shihoshoshi-pass-';
-const CACHE_NAME = 'shihoshoshi-pass-v2-8aa6b9852b9d018d';
+const CACHE_NAME = 'shihoshoshi-pass-v2-eda79c65a9419cfd';
 const CORE_FILES = [
   "./",
   "./index.html",
   "./styles.css?v=b42214165584cbc5",
+  "./guides.css?v=6d472962e8421709",
   "./data/init.js?v=2bdf270fb90267a1",
   "./data/base.js?v=6932faa0f00981d6",
   "./data/subjects.js?v=a92f522df13f9e19",
@@ -39,6 +40,20 @@ const CORE_FILES = [
   "./js/article-links.js?v=27ea3d27008bcc69",
   "./js/question-quality.js?v=1b3901c38562941d",
   "./js/resume.js?v=fcff8a8c68bb47a2",
+  "./guides.html",
+  "./about.html",
+  "./how-to-use.html",
+  "./install.html",
+  "./exam.html",
+  "./study-method.html",
+  "./civil-law.html",
+  "./real-estate-registration.html",
+  "./company-commercial-registration.html",
+  "./constitution.html",
+  "./criminal-law.html",
+  "./civil-procedure.html",
+  "./execution-preservation.html",
+  "./deposit-scrivener.html",
   "./privacy.html",
   "./contact.html",
   "./sources.html",

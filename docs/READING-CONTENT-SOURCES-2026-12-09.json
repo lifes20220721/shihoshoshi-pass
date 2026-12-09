@@ -1,0 +1,300 @@
+{
+  "checkedAt": "2026-12-09",
+  "timezone": "Asia/Tokyo",
+  "scope": "Reading content only; no publication or AdSense resubmission",
+  "baselineCommit": "52188a513b1e56aee6e13dfa43821a81b37be702",
+  "sisterReference": [
+    "https://gyoseishoshipass.com/exam.html",
+    "https://gyoseishoshipass.com/study-method.html",
+    "https://gyoseishoshipass.com/civil-law.html",
+    "https://gyoseishoshipass.com/how-to-use.html",
+    "https://gyoseishoshipass.com/install.html"
+  ],
+  "verifiedFacts": [
+    {
+      "claim": "2026年度受付期間：5月7日～5月18日",
+      "source": "https://www.moj.go.jp/MINJI/minji05_00756.html",
+      "locator": "受験申請書等一式の交付・郵送案内中の受付期間"
+    },
+    {
+      "claim": "2026年度筆記7月5日・口述10月13日・受験者14960・最終合格者724・筆記合格点258.0/350・午前択一84/105・午後択一75/105・記述70.0/140",
+      "source": "https://www.moj.go.jp/content/001473605.pdf",
+      "locator": "令和8年度司法書士試験の最終結果について／結果の概要（記）",
+      "excerpt": "受験者数 １４，９６０人（午前の部及び午後の部の双方を受験した者の数をいう。） 合格者数 ７２４人 筆記試験合格点 満点３５０点中２５８．０点以上"
+    },
+    {
+      "claim": "最終結果掲載日2026年11月5日",
+      "source": "https://www.moj.go.jp/MINJI/minji05_00799.html",
+      "locator": "見出し直下の日付"
+    },
+    {
+      "claim": "合格率約4.84%",
+      "source": "https://www.moj.go.jp/content/001473605.pdf",
+      "method": "724 / 14960 * 100、小数第3位を四捨五入。本サイト算出と明記。公式発表の百分率とはしていない。"
+    },
+    {
+      "claim": "受験資格の制限なし・居住地や国籍にかかわらず受験可",
+      "source": "https://www.moj.go.jp/content/001459410.pdf",
+      "locator": "受験申請編Q1-1"
+    },
+    {
+      "claim": "筆記・口述、口述は筆記合格者について行う、試験の知識範囲",
+      "source": "https://laws.e-gov.go.jp/law/325AC1000000197",
+      "retrievedVia": "https://laws.e-gov.go.jp/api/1/lawdata/325AC1000000197",
+      "locator": "第6条第2項"
+    },
+    {
+      "claim": "公式問題と答案用紙への導線",
+      "source": "https://www.moj.go.jp/MINJI/minji05_00777.html",
+      "locator": "午前の部・午後の部・第36問第37問答案用紙の掲載リンク"
+    }
+  ],
+  "unpublishedUnverifiedFacts": [
+    "2027年度の日程・申込条件・合格基準",
+    "学習効果・合格までの必要時間・合格実績",
+    "受験手数料や集合時刻、形式ごとの問数等の未確認値"
+  ],
+  "retrievalLimitations": [
+    "中央の受験案内PDF https://www.moj.go.jp/content/001458981.pdf はタイムアウト。本文を確認したと記載せず、確認できたHTML、FAQ、最終結果PDF、法令本文だけを事実の根拠に使用。"
+  ],
+  "legalSources": [
+    {
+      "url": "https://laws.e-gov.go.jp/law/325AC1000000197",
+      "retrievedVia": "https://laws.e-gov.go.jp/api/1/lawdata/325AC1000000197",
+      "status": "official law title and relevant text/structure inspected"
+    },
+    {
+      "url": "https://laws.e-gov.go.jp/law/129AC0000000089",
+      "retrievedVia": "https://laws.e-gov.go.jp/api/1/lawdata/129AC0000000089",
+      "status": "official law title and relevant text/structure inspected"
+    },
+    {
+      "url": "https://laws.e-gov.go.jp/law/416AC0000000123",
+      "retrievedVia": "https://laws.e-gov.go.jp/api/1/lawdata/416AC0000000123",
+      "status": "official law title and relevant text/structure inspected"
+    },
+    {
+      "url": "https://laws.e-gov.go.jp/law/417AC0000000086",
+      "retrievedVia": "https://laws.e-gov.go.jp/api/1/lawdata/417AC0000000086",
+      "status": "official law title and relevant text/structure inspected"
+    },
+    {
+      "url": "https://laws.e-gov.go.jp/law/338AC0000000125",
+      "retrievedVia": "https://laws.e-gov.go.jp/api/1/lawdata/338AC0000000125",
+      "status": "official law title and relevant text/structure inspected"
+    },
+    {
+      "url": "https://laws.e-gov.go.jp/law/321CONSTITUTION",
+      "retrievedVia": "https://laws.e-gov.go.jp/api/1/lawdata/321CONSTITUTION",
+      "status": "official law title and relevant text/structure inspected"
+    },
+    {
+      "url": "https://laws.e-gov.go.jp/law/140AC0000000045",
+      "retrievedVia": "https://laws.e-gov.go.jp/api/1/lawdata/140AC0000000045",
+      "status": "official law title and relevant text/structure inspected"
+    },
+    {
+      "url": "https://laws.e-gov.go.jp/law/408AC0000000109",
+      "retrievedVia": "https://laws.e-gov.go.jp/api/1/lawdata/408AC0000000109",
+      "status": "official law title and relevant text/structure inspected"
+    },
+    {
+      "url": "https://laws.e-gov.go.jp/law/354AC0000000004",
+      "retrievedVia": "https://laws.e-gov.go.jp/api/1/lawdata/354AC0000000004",
+      "status": "official law title and relevant text/structure inspected"
+    },
+    {
+      "url": "https://laws.e-gov.go.jp/law/401AC0000000091",
+      "retrievedVia": "https://laws.e-gov.go.jp/api/1/lawdata/401AC0000000091",
+      "status": "official law title and relevant text/structure inspected"
+    },
+    {
+      "url": "https://laws.e-gov.go.jp/law/132AC0000000015",
+      "retrievedVia": "https://laws.e-gov.go.jp/api/1/lawdata/132AC0000000015",
+      "status": "official law title and relevant text/structure inspected"
+    }
+  ],
+  "pages": [
+    {
+      "path": "guides.html",
+      "title": "司法書士試験の学習ガイド",
+      "description": "司法書士PASSの紹介、使い方、導入方法、試験概要、勉強法と全11科目の学習ポイントを読むための入口です。",
+      "articleCharactersIncludingNavigation": 1739,
+      "sha256": "d46f0850a970af8ef590f2209b5ca2467814109e8916450e375568402ad4b48d",
+      "officialSources": [
+        "https://www.moj.go.jp/MINJI/minji05_00755.html"
+      ]
+    },
+    {
+      "path": "about.html",
+      "title": "司法書士PASSの特徴とできること",
+      "description": "司法書士PASSのWeb版とAndroid版の違い、テキスト・問題演習・過去問・学習記録の使い分けを紹介します。",
+      "articleCharactersIncludingNavigation": 1583,
+      "sha256": "e6b2be747aa9d2a756ec9f71b0783037238981af88126a5d37b0e6f101af3b9e",
+      "officialSources": []
+    },
+    {
+      "path": "how-to-use.html",
+      "title": "司法書士PASSの使い方：最初の演習から復習まで",
+      "description": "科目選択、問題の解き方、過去問の原本確認、続きからの再開、バックアップの操作を順に説明します。",
+      "articleCharactersIncludingNavigation": 1692,
+      "sha256": "3d42a70c0e15887bf9b8e0da5110a401045766b944a6c21db1696f2ee0934565",
+      "officialSources": []
+    },
+    {
+      "path": "install.html",
+      "title": "インストール方法：Web版とAndroid版",
+      "description": "iPhone・AndroidでのWeb版のホーム画面追加と、テスト配信中のAndroid版の導入・更新方法を区別して案内します。",
+      "articleCharactersIncludingNavigation": 1966,
+      "sha256": "30a439e428321d07500affd76b15e75323ec2e01fb1b676f0c50837dbccf46af",
+      "officialSources": []
+    },
+    {
+      "path": "exam.html",
+      "title": "司法書士試験の概要：科目・形式・日程・合格率",
+      "description": "法務省の公式資料に基づき司法書士試験の制度、2026年度の日程・最終結果と合格率の読み方をまとめます。",
+      "articleCharactersIncludingNavigation": 2201,
+      "sha256": "1916410d9f6ea60abced520cb3c6acbb873158bc081fdcaf2a5a54c9f04f1f99",
+      "officialSources": [
+        "https://laws.e-gov.go.jp/law/325AC1000000197",
+        "https://www.moj.go.jp/MINJI/minji05_00755.html",
+        "https://www.moj.go.jp/MINJI/minji05_00756.html",
+        "https://www.moj.go.jp/MINJI/minji05_00777.html",
+        "https://www.moj.go.jp/MINJI/minji05_00799.html",
+        "https://www.moj.go.jp/content/001459410.pdf",
+        "https://www.moj.go.jp/content/001473605.pdf"
+      ]
+    },
+    {
+      "path": "study-method.html",
+      "title": "司法書士試験の勉強法：理解・演習・記述をつなぐ",
+      "description": "民法と登記法の往復、記述式の練習、誤答の分類、週単位の計画で司法書士試験の勉強を進める方法を紹介します。",
+      "articleCharactersIncludingNavigation": 1929,
+      "sha256": "6547439a8f8a9953746aefd62b1dc690dac845d2643fa157f288e0ef3521c8ef",
+      "officialSources": [
+        "https://www.moj.go.jp/MINJI/minji05_00777.html",
+        "https://www.moj.go.jp/content/001473605.pdf"
+      ]
+    },
+    {
+      "path": "civil-law.html",
+      "title": "民法の学習ポイント：当事者・時点・要件を整理する",
+      "description": "総則・物権・債権・親族相続を、人物関係と時系列から理解し、不動産登記法や記述式へつなげる民法の学び方です。",
+      "articleCharactersIncludingNavigation": 1568,
+      "sha256": "7a357dc9db7d35178227a08b1b80ce99a4c5afc53c5feba7c532139965c0b6fa",
+      "officialSources": [
+        "https://laws.e-gov.go.jp/law/129AC0000000089",
+        "https://laws.e-gov.go.jp/law/416AC0000000123"
+      ]
+    },
+    {
+      "path": "real-estate-registration.html",
+      "title": "不動産登記法の学習ポイント：権利変動から申請を組み立てる",
+      "description": "登記記録の読み方、申請人・登記原因・添付情報の整理、申請順序と記述式の点検方法を紹介します。",
+      "articleCharactersIncludingNavigation": 1534,
+      "sha256": "1085d71b804916a265e4ddd229c0ed8b4b1d41d16b279f54f3df11b46a5fcef6",
+      "officialSources": [
+        "https://laws.e-gov.go.jp/law/129AC0000000089",
+        "https://laws.e-gov.go.jp/law/416AC0000000123",
+        "https://www.moj.go.jp/MINJI/minji05_00777.html"
+      ]
+    },
+    {
+      "path": "company-commercial-registration.html",
+      "title": "会社法・商業登記法の学習ポイント：意思決定から登記まで",
+      "description": "機関設計、役員変更、株式、組織再編を、会社法の効力判断と商業登記の申請に分けて学ぶ方法です。",
+      "articleCharactersIncludingNavigation": 1629,
+      "sha256": "5acda73ebd2308cb21dafea3e1f394b6f16457dea59797c8cc5f50900ef3c4e8",
+      "officialSources": [
+        "https://laws.e-gov.go.jp/law/338AC0000000125",
+        "https://laws.e-gov.go.jp/law/417AC0000000086",
+        "https://www.moj.go.jp/MINJI/minji05_00777.html"
+      ]
+    },
+    {
+      "path": "constitution.html",
+      "title": "憲法の学習ポイント：判例の結論と判断の理由を分ける",
+      "description": "人権と統治の全体像、判例の事案・権利・制約・判断の整理、条文への戻り方を紹介します。",
+      "articleCharactersIncludingNavigation": 1572,
+      "sha256": "888a2524deadae085ebe624f38d2fdf406d1cb5d95ce1dc67d2f1e16216af742",
+      "officialSources": [
+        "https://laws.e-gov.go.jp/law/321CONSTITUTION",
+        "https://www.moj.go.jp/MINJI/minji05_00777.html"
+      ]
+    },
+    {
+      "path": "criminal-law.html",
+      "title": "刑法の学習ポイント：行為・認識・結果を分ける",
+      "description": "総論と各論のつながり、犯罪の成立要件、故意・過失、未遂・共犯を事実から検討する学習手順です。",
+      "articleCharactersIncludingNavigation": 1674,
+      "sha256": "6f8445baf176fca0b751d5ac1e4577e978b554f2473d9253d1ac6bac8722f50a",
+      "officialSources": [
+        "https://laws.e-gov.go.jp/law/140AC0000000045",
+        "https://www.moj.go.jp/MINJI/minji05_00777.html"
+      ]
+    },
+    {
+      "path": "civil-procedure.html",
+      "title": "民事訴訟法の学習ポイント：手続の順序と主体を見分ける",
+      "description": "訴え・審理・判決・不服申立ての流れから、当事者、証明、自白、既判力の比較学習へつなげます。",
+      "articleCharactersIncludingNavigation": 1649,
+      "sha256": "6dc4ead349766f2a27c61933a6b37a5b769627ef8518c735068aa537be48933f",
+      "officialSources": [
+        "https://laws.e-gov.go.jp/law/354AC0000000004",
+        "https://laws.e-gov.go.jp/law/401AC0000000091",
+        "https://laws.e-gov.go.jp/law/408AC0000000109"
+      ]
+    },
+    {
+      "path": "execution-preservation.html",
+      "title": "民事執行法・民事保全法の学習ポイント：実現と保護を区別する",
+      "description": "強制執行と保全の目的、債権者・債務者・第三債務者の関係、仮差押えと仮処分を整理します。",
+      "articleCharactersIncludingNavigation": 1593,
+      "sha256": "f141c7a947038180fdda85c51235002502aa778825949751187e77a52b993aa6",
+      "officialSources": [
+        "https://laws.e-gov.go.jp/law/354AC0000000004",
+        "https://laws.e-gov.go.jp/law/401AC0000000091",
+        "https://laws.e-gov.go.jp/law/408AC0000000109"
+      ]
+    },
+    {
+      "path": "deposit-scrivener.html",
+      "title": "供託法・司法書士法の学習ポイント：目的と義務から整理する",
+      "description": "供託の種類・当事者・払渡しと、司法書士の資格・登録・業務・義務を、根拠法令へ戻って整理します。",
+      "articleCharactersIncludingNavigation": 1521,
+      "sha256": "93413495bd5fe3e006e5cc049e50fd718fb4a576b435d44966cc04c75ebdc4ae",
+      "officialSources": [
+        "https://laws.e-gov.go.jp/law/129AC0000000089",
+        "https://laws.e-gov.go.jp/law/132AC0000000015",
+        "https://laws.e-gov.go.jp/law/325AC1000000197"
+      ]
+    }
+  ],
+  "deployment": {
+    "newPublicFiles": [
+      "guides.html",
+      "about.html",
+      "how-to-use.html",
+      "install.html",
+      "exam.html",
+      "study-method.html",
+      "civil-law.html",
+      "real-estate-registration.html",
+      "company-commercial-registration.html",
+      "constitution.html",
+      "criminal-law.html",
+      "civil-procedure.html",
+      "execution-preservation.html",
+      "deposit-scrivener.html",
+      "guides.css",
+      "sitemap.xml",
+      "robots.txt"
+    ],
+    "modifiedPublicFiles": [
+      "index.html",
+      "service-worker.js"
+    ],
+    "managedPublicFiles": 95,
+    "writePerformed": false
+  }
+}

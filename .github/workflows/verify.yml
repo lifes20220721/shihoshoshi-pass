@@ -19,7 +19,14 @@ jobs:
       - name: Check committed cache revisions
         run: |
           npm run prepare:release
-          git diff --exit-code -- index.html service-worker.js
+          git diff --exit-code -- index.html service-worker.js '*.html'
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+          node -e "require('fs').appendFileSync(process.env.GITHUB_ENV, 'CHROMIUM_PATH=' + require('playwright').chromium.executablePath() + '\n')"
+      - name: Check learning flow and reading pages in Chromium
+        run: npm run test:browser
       - name: Build XServer static package without deploying
         run: npm run package:xserver
       - uses: actions/upload-artifact@v4
@@ -27,3 +34,9 @@ jobs:
           name: shihoshoshi-xserver-static
           path: release/xserver/
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shihoshoshi-reading-screenshots
+          path: test-results/*.png
+          if-no-files-found: ignore

@@ -36,6 +36,7 @@
     "js/resume.js"
   ],
   "styles": [
-    "styles.css"
+    "styles.css",
+    "guides.css"
   ]
 }
