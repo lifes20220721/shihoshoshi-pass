@@ -3,9 +3,9 @@
   "sourceCommit": "546c422241a54b6a57593e7772a38e212188e3ba",
   "sourceCiRun": 48194168045,
   "artifactId": 16231659595,
-  "diagnosticRun": 48517560484,
-  "diagnosticJob": 149051496612,
-  "diagnosticCodeCommit": "965a46a54ffb29e20467f697cac060f2b35b0e19",
+  "diagnosticRun": 48536482425,
+  "diagnosticJob": 149117059062,
+  "diagnosticCodeCommit": "0d3b38399418bd9c7382efe90a4628e658e92c92",
   "diagnostic": {
     "targetServer": "xs968799",
     "host": "sv17319.xserver.jp",
@@ -15,7 +15,8 @@
     "stage": "authentication",
     "ready": false,
     "errorType": "error_perm",
-    "ftpReplyCode": "530"
+    "ftpReplyCode": "530",
+    "ftpResponse": "530 Login incorrect."
   },
   "publicPreflight": {
     "sourceCommit": "546c422241a54b6a57593e7772a38e212188e3ba",
@@ -26,7 +27,7 @@
     "targetServer": "xs968799",
     "targetFtpHost": "sv17319.xserver.jp",
     "targetDocumentRoot": "/home/xs968799/shihoshoshipass.com/public_html/",
-    "checkedAtUtc": "2026-12-10T09:43:57.406680+00:00",
+    "checkedAtUtc": "2026-12-10T11:32:59.178044+00:00",
     "serverFilesWritten": false,
     "backupCreated": false,
     "dnsOrSslChanged": false,
@@ -61,9 +62,9 @@
   "placementRequestEnabled": false,
   "postDeployment95FileVerificationPerformed": false,
   "notes": [
-    "FTPS control connection and TLS succeeded. Login as xs968799 was rejected with FTP 530.",
-    "The credential is configured, but its validity is not established. Password mismatch and connection-source restrictions cannot be distinguished from response code alone.",
-    "CWD to the document root and MLSD were not reached.",
-    "No server file writes, DNS/SSL/contract changes, PR merge or AdSense resubmission were performed."
+    "Read-only login recheck was authorized after the user verified FTP information.",
+    "Connection and TLS succeeded; authentication as xs968799 was rejected: 530 Login incorrect.",
+    "Stopped without attempting CWD, directory listing, backup or deployment; no further login retry was made.",
+    "No password value was printed. No AdSense submission, PR merge, DNS/SSL or contract change was performed."
   ]
 }
