@@ -2,7 +2,7 @@ name: Inspect approved reading deployment read-only
 on:
   push:
     branches: [codex/store-apps-preparation]
-    paths: ['scripts/preflight-reading-placement.py', '.github/workflows/reading-placement-preflight.yml']
+    paths: ['scripts/preflight-reading-placement.py', 'scripts/inspect-reading-ftps.py', '.github/workflows/reading-placement-preflight.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,9 +23,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OLD_FTP_SECRET_CONFIGURED: ${{ secrets.XSERVER_XS968799_FTP_PASSWORD != '' }}
         run: python scripts/preflight-reading-placement.py --output reading-placement-preflight.json
+      - name: Diagnose old-server FTPS without writes
+        env:
+          XSERVER_XS968799_FTP_PASSWORD: ${{ secrets.XSERVER_XS968799_FTP_PASSWORD }}
+        run: python scripts/inspect-reading-ftps.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: judicial-reading-placement-preflight-${{ github.run_id }}
-          path: reading-placement-preflight.json
+          path: |
+            reading-placement-preflight.json
+            reading-ftps-diagnostic.json
           if-no-files-found: error
