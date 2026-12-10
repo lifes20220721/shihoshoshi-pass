@@ -9,6 +9,11 @@ import ssl
 
 spec=importlib.util.spec_from_file_location('reading_place',Path(__file__).with_name('place-reading-content.py'))
 mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+def safe_response(value, secret):
+    value=str(value)
+    if secret:value=value.replace(secret,'[REDACTED]')
+    return ''.join(c if c.isprintable() else ' ' for c in value)[:500]
+
 report={'targetServer':'xs968799','host':'sv17319.xserver.jp','expectedDocumentRoot':'/home/xs968799/shihoshoshipass.com/public_html/','readOnly':True,'serverFilesWritten':False,'stage':'credential-presence'}
 try:
     password=os.environ.get('XSERVER_XS968799_FTP_PASSWORD')
@@ -19,8 +24,8 @@ try:
         report['stage']='control-connection';ftp.connect('sv17319.xserver.jp',21)
         if ftp.sock.getpeername()[0]!='85.131.200.80':raise ValueError('Unexpected peer')
         report['stage']='control-tls';ftp.auth()
-        report['stage']='authentication';ftp.login('xs968799',password)
-        report['authenticated']=True
+        report['stage']='authentication';reply=ftp.login('xs968799',password)
+        report.update(authenticated=True,ftpLoginReplyCode=reply[:3],ftpLoginResponse=safe_response(reply,password))
         report['stage']='data-protection';ftp.prot_p()
         report['stage']='account-root';home=ftp.pwd();report['ftpHome']=home
         if home not in ('/','/home/xs968799','/home/xs968799/'):raise ValueError('Unexpected account root')
@@ -39,6 +44,7 @@ except Exception as error:
     report.update(ready=False,errorType=type(error).__name__)
     if isinstance(error,mod.ftplib.Error):
         report['ftpReplyCode']=str(error)[:3] if str(error)[:3].isdigit() else None
+        report['ftpResponse']=safe_response(error,password)
 Path('reading-ftps-diagnostic.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(report,ensure_ascii=False,indent=2))
 if not report.get('ready'):raise SystemExit(1)
