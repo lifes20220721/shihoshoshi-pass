@@ -1,11 +1,11 @@
 {
-  "status": "blocked-at-ftp-authentication",
+  "status": "blocked-at-ftp-authentication-after-user-password-reset",
   "sourceCommit": "546c422241a54b6a57593e7772a38e212188e3ba",
   "sourceCiRun": 48194168045,
   "artifactId": 16231659595,
   "diagnosticRun": 48536482425,
-  "diagnosticJob": 149117059062,
-  "diagnosticCodeCommit": "0d3b38399418bd9c7382efe90a4628e658e92c92",
+  "diagnosticRunAttempt": 2,
+  "diagnosticJob": 149134059338,
   "diagnostic": {
     "targetServer": "xs968799",
     "host": "sv17319.xserver.jp",
@@ -27,7 +27,7 @@
     "targetServer": "xs968799",
     "targetFtpHost": "sv17319.xserver.jp",
     "targetDocumentRoot": "/home/xs968799/shihoshoshipass.com/public_html/",
-    "checkedAtUtc": "2026-12-10T11:32:59.178044+00:00",
+    "checkedAtUtc": "2026-12-10T12:02:08.376081+00:00",
     "serverFilesWritten": false,
     "backupCreated": false,
     "dnsOrSslChanged": false,
@@ -62,9 +62,9 @@
   "placementRequestEnabled": false,
   "postDeployment95FileVerificationPerformed": false,
   "notes": [
-    "Read-only login recheck was authorized after the user verified FTP information.",
-    "Connection and TLS succeeded; authentication as xs968799 was rejected: 530 Login incorrect.",
-    "Stopped without attempting CWD, directory listing, backup or deployment; no further login retry was made.",
-    "No password value was printed. No AdSense submission, PR merge, DNS/SSL or contract change was performed."
+    "User reset xs968799 FTP password and updated the dedicated repository Secret before this read-only retry.",
+    "Latest Secret was used by the GitHub Actions rerun; FTP still returned 530 Login incorrect. during authentication.",
+    "Control connection/TLS succeeded; document-root CWD and directory listing were not reached. No further FTP retry was made.",
+    "No AdSense request, PR merge, DNS/SSL or contract change."
   ]
 }
