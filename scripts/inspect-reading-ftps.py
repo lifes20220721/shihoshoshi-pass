@@ -49,3 +49,5 @@ except Exception as error:
 Path('reading-ftps-diagnostic.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(report,ensure_ascii=False,indent=2))
 if not report.get('ready'):raise SystemExit(1)
+
+# User requested a new login check after another password update.
