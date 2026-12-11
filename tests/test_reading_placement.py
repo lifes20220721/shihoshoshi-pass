@@ -35,6 +35,11 @@ class PlacementTests(unittest.TestCase):
         self.remote=FakeRemote(self.files);self.report={}
     def tearDown(self):self.temp.cleanup()
     def run_place(self):place.place(self.remote,self.manifest,self.site,self.batch,self.report)
+    def test_dedicated_account_and_home_relative_paths(self):
+        self.assertEqual(place.FTP_ACCOUNT,'shihoshi@xs968799.xsrv.jp')
+        self.assertEqual(str(place.ROOT),'shihoshoshipass.com/public_html')
+        self.assertFalse(place.ROOT.is_absolute())
+        self.assertEqual(place.Remote.path(PurePosixPath('.pass-placement/new/backup')) ,'.pass-placement/new/backup')
     def test_exact_order_and_all_originals_backed_up(self):
         self.run_place()
         self.assertEqual(self.report['placedFiles'],place.ORDER)

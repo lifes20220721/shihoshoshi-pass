@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Diagnose the dedicated old-server FTPS path with read-only FTP commands."""
-# Fresh workflow run after the user updated the dedicated repository Secret.
+# New run with the user-created placement-only FTP account.
 import importlib.util
 import json
 import os
@@ -15,7 +15,7 @@ def safe_response(value, secret):
     if secret:value=value.replace(secret,'[REDACTED]')
     return ''.join(c if c.isprintable() else ' ' for c in value)[:500]
 
-report={'targetServer':'xs968799','host':'sv17319.xserver.jp','expectedDocumentRoot':'/home/xs968799/shihoshoshipass.com/public_html/','readOnly':True,'serverFilesWritten':False,'stage':'credential-presence'}
+report={'targetServer':'xs968799','host':'sv17319.xserver.jp','ftpUser':mod.FTP_ACCOUNT,'expectedAccountHome':'/home/xs968799/','expectedDocumentRoot':'/home/xs968799/shihoshoshipass.com/public_html/','readOnly':True,'serverFilesWritten':False,'stage':'credential-presence'}
 try:
     password=os.environ.get('XSERVER_XS968799_FTP_PASSWORD')
     if not password:raise ValueError('Secret absent')
@@ -25,7 +25,7 @@ try:
         report['stage']='control-connection';ftp.connect('sv17319.xserver.jp',21)
         if ftp.sock.getpeername()[0]!='85.131.200.80':raise ValueError('Unexpected peer')
         report['stage']='control-tls';ftp.auth()
-        report['stage']='authentication';reply=ftp.login('xs968799',password)
+        report['stage']='authentication';reply=ftp.login(mod.FTP_ACCOUNT,password)
         report.update(authenticated=True,ftpLoginReplyCode=reply[:3],ftpLoginResponse=safe_response(reply,password))
         report['stage']='data-protection';ftp.prot_p()
         report['stage']='account-root';home=ftp.pwd();report['ftpHome']=home
@@ -49,5 +49,3 @@ except Exception as error:
 Path('reading-ftps-diagnostic.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(report,ensure_ascii=False,indent=2))
 if not report.get('ready'):raise SystemExit(1)
-
-# User requested a new login check after another password update.

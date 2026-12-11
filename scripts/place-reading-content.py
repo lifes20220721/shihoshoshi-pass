@@ -14,6 +14,8 @@ import ssl
 
 spec=importlib.util.spec_from_file_location('reading_preflight',Path(__file__).with_name('preflight-reading-placement.py'))
 pre=importlib.util.module_from_spec(spec);spec.loader.exec_module(pre)
+FTP_ACCOUNT='shihoshi@xs968799.xsrv.jp'
+# This account is rooted at /home/xs968799; all file paths stay relative to it.
 ROOT=PurePosixPath('shihoshoshipass.com/public_html')
 ORDER=['guides.css',*pre.READINGS,'sitemap.xml','robots.txt','index.html','service-worker.js']
 
@@ -139,7 +141,7 @@ def place(remote,manifest,site,batch,report):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--request',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
     request=json.loads(args.request.read_text())
-    report={'sourceCommit':pre.COMMIT,'ciRun':pre.RUN,'artifactId':pre.ARTIFACT,'artifactSha256':pre.ARCHIVE_SHA,'targetServer':'xs968799','targetDocumentRoot':'/home/xs968799/shihoshoshipass.com/public_html/','backupCreated':False,'serverFilesWritten':False,'dnsOrSslChanged':False,'placementComplete':False}
+    report={'sourceCommit':pre.COMMIT,'ciRun':pre.RUN,'artifactId':pre.ARTIFACT,'artifactSha256':pre.ARCHIVE_SHA,'targetServer':'xs968799','ftpUser':FTP_ACCOUNT,'expectedAccountHome':'/home/xs968799/','targetDocumentRoot':'/home/xs968799/shihoshoshipass.com/public_html/','backupCreated':False,'serverFilesWritten':False,'dnsOrSslChanged':False,'placementComplete':False}
     try:
         if request.get('enabled') is not True:
             report['status']='disabled';return
@@ -154,7 +156,7 @@ def main():
         with SessionFTP(context=ssl.create_default_context(),timeout=45) as ftp:
             ftp.connect('sv17319.xserver.jp',21)
             if ftp.sock.getpeername()[0]!=pre.SERVER_IP:raise ValueError('Wrong FTP peer')
-            ftp.login('xs968799',password);ftp.prot_p()
+            ftp.login(FTP_ACCOUNT,password);ftp.prot_p()
             if ftp.pwd() not in ('/','/home/xs968799','/home/xs968799/'):raise ValueError('Unexpected FTP account root')
             home=ftp.pwd();ftp.cwd(str(ROOT));report['ftpResolvedDocumentRoot']=ftp.pwd();ftp.cwd(home)
             place(Remote(ftp),manifest,Path('reading-placement-candidate/release/site'),batch,report)
