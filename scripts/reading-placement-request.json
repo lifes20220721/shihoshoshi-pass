@@ -1,5 +1,5 @@
 {
-  "enabled": false,
+  "enabled": true,
   "sourceCommit": "546c422241a54b6a57593e7772a38e212188e3ba",
   "ciRun": 48194168045,
   "artifactId": 16231659595,
