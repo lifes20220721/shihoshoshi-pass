@@ -1,12 +1,12 @@
 {
-  "status": "stopped-fresh-workflow-run-ftp-530",
+  "status": "stopped-fresh-workflow-ftp-530",
   "sourceCommit": "546c422241a54b6a57593e7772a38e212188e3ba",
   "sourceCiRun": 48194168045,
   "artifactId": 16231659595,
-  "diagnosticRun": 48749075463,
+  "diagnosticRun": 48751608999,
   "diagnosticRunAttempt": 1,
-  "diagnosticHeadCommit": "2c38c69c263e8842c643d539b479b02c455f5652",
-  "diagnosticJob": 149859991530,
+  "diagnosticHeadCommit": "4d49ec4a2e7bd7f9cc974381938401e7d79d062d",
+  "diagnosticJob": 149868486962,
   "diagnostic": {
     "targetServer": "xs968799",
     "host": "sv17319.xserver.jp",
@@ -28,7 +28,7 @@
     "targetServer": "xs968799",
     "targetFtpHost": "sv17319.xserver.jp",
     "targetDocumentRoot": "/home/xs968799/shihoshoshipass.com/public_html/",
-    "checkedAtUtc": "2026-12-11T08:54:31.982290+00:00",
+    "checkedAtUtc": "2026-12-11T09:10:46.403930+00:00",
     "serverFilesWritten": false,
     "backupCreated": false,
     "dnsOrSslChanged": false,
@@ -63,10 +63,9 @@
   "placementRequestEnabled": false,
   "postDeployment95FileVerificationPerformed": false,
   "notes": [
-    "A new push-triggered workflow run was created after the user's Secret update; this is attempt 1, not a rerun of the older workflow.",
-    "The repository Secret is present. FTPS control connection and TLS succeeded, but login as xs968799 was rejected with 530 Login incorrect.",
-    "CWD to the document root and directory listing were not reached. No backup or server write was attempted.",
-    "Stopped on authentication refusal as requested; no further FTP attempt was made.",
+    "Fresh push-triggered run after user reported another password update; not an existing-run retry.",
+    "Control connection and TLS succeeded. Authentication as xs968799 returned 530 Login incorrect.",
+    "Stopped as requested; no document-root CWD, MLSD, backup or public file write was attempted.",
     "No password value was printed. No AdSense request, PR merge, DNS/SSL or contract change."
   ]
 }
