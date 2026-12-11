@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Diagnose the dedicated old-server FTPS path with read-only FTP commands."""
+# Fresh workflow run after the user updated the dedicated repository Secret.
 import importlib.util
 import json
 import os
