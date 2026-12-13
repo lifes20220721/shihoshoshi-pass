@@ -1,0 +1,35 @@
+name: Add approved judicial ads.txt only
+on:
+  push:
+    branches: [codex/store-apps-preparation]
+    paths: ['ads.txt', 'scripts/place-ads-txt.py', 'scripts/ads-placement-request.json', 'tests/test_ads_placement.py', '.github/workflows/place-ads-txt.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: judicial-xs968799-ads-placement
+  cancel-in-progress: false
+jobs:
+  place:
+    if: github.repository == 'lifes20220721/shihoshoshi-pass' && github.ref == 'refs/heads/codex/store-apps-preparation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test create-only behavior
+        run: python -m unittest discover -s tests -p 'test_ads_placement.py' -v
+      - name: Add only ads.txt and verify HTTPS plus unchanged homepage
+        env:
+          XSERVER_XS968799_FTP_PASSWORD: ${{ secrets.XSERVER_XS968799_FTP_PASSWORD }}
+        run: python scripts/place-ads-txt.py --request scripts/ads-placement-request.json --output ads-placement-result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: judicial-ads-placement-${{ github.run_id }}
+          path: ads-placement-result.json
+          if-no-files-found: error
