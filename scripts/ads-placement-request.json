@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "action": "create-only-ads-txt",
   "domain": "shihoshoshipass.com",
   "sha256": "fc6b8f669796c6f89629175569cb7ae61c7bc8b37c3c855b4e2b7d11aee433c0"
