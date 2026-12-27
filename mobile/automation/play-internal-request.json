@@ -1,14 +1,14 @@
 {
-  "enabled": true,
+  "enabled": false,
   "mode": "check",
   "package_name": "com.shihoshoshipass.app",
   "track": "internal",
-  "version_code": 6,
+  "version_code": 7,
   "previous_internal_versions": [
-    "5"
+    "6"
   ],
   "referral_benefits_enabled": false,
-  "version_name": "1.2.0",
+  "version_name": "1.2.1",
   "connection_test_enabled": false,
   "drive_file_id": "1rBbPxhoTnv7ACuCCg3bUk95R_F0psm1f",
   "sha256": "875835ceb692299d9f361a7a1055184cfe1d76a10ff7679ef1cea71ed83f32df",

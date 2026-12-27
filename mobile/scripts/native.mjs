@@ -10,7 +10,7 @@ const dir=path.join(root,'native',id),app=apps[id];fs.mkdirSync(dir,{recursive:t
 const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json')));
 fs.writeFileSync(path.join(dir,'package.json'),JSON.stringify({...pkg,name:'pass-native-'+id},null,2));
 const modules=path.join(dir,'node_modules');if(!fs.existsSync(modules))fs.symlinkSync(path.join(root,'node_modules'),modules,'dir');
-fs.writeFileSync(path.join(dir,'capacitor.config.json'),JSON.stringify({appId:app.bundleId,appName:app.name,webDir:'../../dist/'+id,backgroundColor:'#eef3f2',ios:{contentInset:'never'},android:{allowMixedContent:false},plugins:{LocalNotifications:{smallIcon:'ic_stat_book',iconColor:'#173f5f'}}},null,2));
+fs.writeFileSync(path.join(dir,'capacitor.config.json'),JSON.stringify({appId:app.bundleId,appName:app.name,webDir:'../../dist/'+id,backgroundColor:'#eef3f2',ios:{contentInset:'never'},android:{allowMixedContent:false},plugins:{...(id==='shihoshoshi'&&platform==='android'?{SystemBars:{insetsHandling:'disable'}}:{}),LocalNotifications:{smallIcon:'ic_stat_book',iconColor:'#173f5f'}}},null,2));
 const cli=path.join(root,'node_modules/@capacitor/cli/bin/capacitor');
 execFileSync(process.execPath,[cli,fs.existsSync(path.join(dir,platform))?'sync':'add',platform],{cwd:dir,stdio:'inherit'});
 if(platform==='android') {
@@ -43,6 +43,18 @@ if(platform==='android') {
     if(!activitySource.includes(marker))throw Error('Unexpected native plugin registration');
     activitySource=activitySource.replace(marker,marker+'\n        registerPlugin(com.pass.shared.StoreLinksPlugin.class);');
     fs.writeFileSync(activity,activitySource);
+  }
+  if(id==='shihoshoshi') {
+    // Own the whole WebView's bounds, including the fixed study iframe. Disable
+    // Capacitor's CSS passthrough above so no second listener/padding competes.
+    fs.copyFileSync(path.join(root,'android-templates/PassWindowInsets.java'),path.join(pluginDir,'PassWindowInsets.java'));
+    const install='com.pass.shared.PassWindowInsets.install(getWindow());';
+    if(!activitySource.includes(install)) {
+      const marker='super.onCreate(state);';
+      if(!activitySource.includes(marker))throw Error('Unexpected MainActivity lifecycle');
+      activitySource=activitySource.replace(marker,marker+'\n        '+install);
+      fs.writeFileSync(activity,activitySource);
+    }
   }
   const gradle=path.join(dir,'android/app/build.gradle');let gradleSource=fs.readFileSync(gradle,'utf8');
   const dependency="implementation 'com.android.installreferrer:installreferrer:2.2'";
