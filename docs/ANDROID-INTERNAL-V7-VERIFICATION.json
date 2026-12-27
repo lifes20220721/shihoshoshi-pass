@@ -1,0 +1,119 @@
+{
+  "build": {
+    "source_commit": "0a7a795e0dc81090e4a84e498bc6fd26bdef40b3",
+    "build_run": 52083116313,
+    "package": "com.shihoshoshipass.app",
+    "versionCode": 7,
+    "versionName": "1.2.1",
+    "ci_manifest_checksums_verified": 7,
+    "public_assets_identical_to_v6": 47,
+    "web_tar_files_verified": 45,
+    "native_insets_config_verified": true,
+    "native_insets_class_present": true,
+    "upload_certificate_sha256": "0b9702d3ea6853d3c867fee29272e10cccd52354cf2bdfbe85a37e1c9f23b5cd",
+    "signature_verified": true,
+    "signed_payload_identical_to_unsigned": true,
+    "signed_aab_size": 7232439,
+    "signed_aab_sha256": "5179f9246cc9c512ba466b70e654a96af4cb8c5a340aa06c445a874d39ee2a03",
+    "unsigned_aab_sha256": "6e574ed52c5f5c37bb6bea9f1eb175367eaa39d0fedaa35a2cb0ce6c2e27f885"
+  },
+  "tests": {
+    "mobile_node": {
+      "tests": 10,
+      "passed": 10,
+      "failed": 0
+    },
+    "automation_python": {
+      "tests": 83,
+      "passed": 83,
+      "failed": 0
+    },
+    "native_jvm": {
+      "tests": 2,
+      "inset_scenarios": 10,
+      "store_dispatch_scenarios": 6,
+      "passed": true
+    },
+    "reviewer_built_app_flow": {
+      "entry_text_order_and_route_unchanged": true,
+      "invalid_login": true,
+      "valid_login": true,
+      "full_study": true,
+      "logout": true,
+      "revocation": true,
+      "learning_history_preserved": true
+    },
+    "mobile_browser_smoke": {
+      "shihoshoshi": "PASS",
+      "gyoseishoshi": "PASS"
+    },
+    "repository_web_unit_and_browser": "PASS",
+    "device_Galaxy_S24": "Pending user confirmation after internal update",
+    "public_web_deployment_required": false
+  },
+  "play_readback": {
+    "workflow_run": 52083638340,
+    "head_commit": "b2803d47b51634ff323a1c12452d7d848a4d44ed",
+    "package": "com.shihoshoshipass.app",
+    "internal_versions": [
+      [
+        "7"
+      ]
+    ],
+    "internal_statuses": [
+      "completed"
+    ],
+    "registered_version_codes": [
+      1,
+      2,
+      4,
+      5,
+      6
+    ],
+    "highest_observed_version_code": 6,
+    "non_internal_track_names": [
+      "alpha",
+      "beta",
+      "production"
+    ],
+    "production_track_written": false,
+    "changes_committed": true,
+    "registered_version_codes_after": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    "bundle_sha256_verified": true,
+    "non_internal_tracks_unchanged": true,
+    "unsupported_review_flag_omitted": true
+  },
+  "verification_scope": {
+    "internal_only": true,
+    "alpha_beta_production_unchanged": true,
+    "reviewer_ui_source_unchanged": true,
+    "public_web_assets_unchanged": true,
+    "public_web_deployment_performed": false,
+    "pr_merged": false,
+    "referral_benefits_enabled": false,
+    "connection_test_ui_enabled": false
+  },
+  "changed_files": [
+    "mobile/android-templates/PassWindowInsets.java",
+    "mobile/scripts/native.mjs",
+    "mobile/scripts/prepare-normal-android.mjs",
+    "mobile/scripts/configure-normal-build.mjs",
+    "mobile/normal-release.json",
+    "mobile/automation/play_internal_release.py",
+    "mobile/automation/play-internal-request.json",
+    "mobile/automation/test_play_internal_release.py",
+    "mobile/tests/reviewer-ui.cjs",
+    "mobile/tests/jvm/PassWindowInsetsTest.java",
+    "mobile/tests/jvm/test_window_insets.py",
+    ".github/workflows/android-normal-aab.yml",
+    "docs/ANDROID-SYSTEM-BARS.md",
+    "docs/ANDROID-INTERNAL-V7-VERIFICATION.json"
+  ]
+}
