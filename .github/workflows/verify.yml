@@ -16,6 +16,8 @@ jobs:
         with:
           node-version: '20'
       - run: npm test
+      - name: Run existing PHP installer regression tests
+        run: node --test mobile/tests/xserver-installer.integration.mjs
       - name: Check committed cache revisions
         run: |
           npm run prepare:release
