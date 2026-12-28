@@ -1,0 +1,1121 @@
+{
+  "sourceChangedFiles": [
+    ".github/workflows/android-normal-aab.yml",
+    ".github/workflows/phase1-live-browser.yml",
+    ".github/workflows/phase1-placement.yml",
+    ".github/workflows/verify.yml",
+    "about.html",
+    "civil-law.html",
+    "civil-procedure.html",
+    "company-commercial-registration.html",
+    "constitution.html",
+    "contact.html",
+    "criminal-law.html",
+    "deposit-scrivener.html",
+    "docs/SITE-QUALITY-PHASE1-RESULT.json",
+    "docs/SITE-QUALITY-PHASE1-RESULT.md",
+    "docs/SITE-QUALITY-PHASE1.md",
+    "exam.html",
+    "execution-preservation.html",
+    "guides.css",
+    "guides.html",
+    "how-to-use.html",
+    "index.html",
+    "install.html",
+    "mobile/apps.json",
+    "mobile/automation/play-internal-request.json",
+    "mobile/automation/play_internal_release.py",
+    "mobile/automation/test_play_internal_release.py",
+    "mobile/normal-release.json",
+    "mobile/scripts/configure-normal-build.mjs",
+    "mobile/scripts/prepare-normal-android.mjs",
+    "mobile/scripts/verify-normal-web.mjs",
+    "mobile/src/main.mjs",
+    "mobile/tests/reviewer-ui.cjs",
+    "package.json",
+    "privacy.html",
+    "real-estate-registration.html",
+    "scripts/canonical-redirects.htaccess",
+    "scripts/phase1-baseline.json",
+    "scripts/phase1-live-request.json",
+    "scripts/phase1-placement-request.json",
+    "scripts/place-phase1.py",
+    "scripts/prepare-release.cjs",
+    "scripts/verify-phase1-live.py",
+    "service-worker.js",
+    "sources.html",
+    "study-method.html",
+    "tests/browser.cjs",
+    "tests/guides-browser.cjs",
+    "tests/site-quality-live.cjs",
+    "tests/site-quality.cjs",
+    "tests/test_phase1_placement.py"
+  ],
+  "appPlayReadback": {
+    "package": "com.shihoshoshipass.app",
+    "internal_versions": [
+      [
+        "8"
+      ]
+    ],
+    "internal_statuses": [
+      "completed"
+    ],
+    "registered_version_codes": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    "highest_observed_version_code": 7,
+    "non_internal_track_names": [
+      "alpha",
+      "beta",
+      "production"
+    ],
+    "production_track_written": false,
+    "changes_committed": true,
+    "registered_version_codes_after": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "bundle_sha256_verified": true,
+    "non_internal_tracks_unchanged": true,
+    "unsupported_review_flag_omitted": true
+  },
+  "liveBrowser": {
+    "passed": true,
+    "pages": 18,
+    "viewports": [
+      360,
+      1280
+    ],
+    "pageViewportChecks": 36,
+    "commonNavigation": true,
+    "noOverflow": true,
+    "historyPreserved": true,
+    "pastExamVisible": true,
+    "iconsAppPrivacyAdsHealthy": true,
+    "healthz": true,
+    "wwwCanonical": true,
+    "tlsVerificationDisabled": false
+  },
+  "cleanupRequestsDisabled": true,
+  "webSourceCommit": "84adc6c9311e789b3867bfeebd8b31fc07aaa204",
+  "webCiRun": 52320968973,
+  "webDeploymentRun": 52321927755,
+  "appSourceCommit": "c6a952497ed4b1d82bac61087df54824e537361e",
+  "appBuildRun": 52321636740,
+  "appDeliveryRun": 52336937446,
+  "liveBrowserRun": 52337331465,
+  "phpRegressionRun": 52322767752,
+  "webPlacement": {
+    "targetServer": "xs968799",
+    "ftpUser": "shihoshi@xs968799.xsrv.jp",
+    "targetDocumentRoot": "/home/xs968799/shihoshoshipass.com/public_html/",
+    "productionPublicFilesWritten": 21,
+    "backupCreated": true,
+    "placementComplete": true,
+    "dnsOrSslChanged": false,
+    "ftpStage": "backup-and-place",
+    "ftpLoginReplyCode": "230",
+    "resolvedDocumentRoot": "/shihoshoshipass.com/public_html",
+    "baselineMatched": 95,
+    "adsTxtUnchanged": true,
+    "existingHtaccess": {
+      "existed": true,
+      "sha256": "846b0ed1b115cf9d8f111528db0dc6c07df6bcfe0c0bc482bbbb98fa99cb4b85",
+      "bytes": 102,
+      "conflictingDirectives": false
+    },
+    "sourceCommit": "84adc6c9311e789b3867bfeebd8b31fc07aaa204",
+    "ciRun": 52320968973,
+    "artifactId": 18061605722,
+    "artifactSha256": "226188f5ee0eb1ff2e968dd98d82c354588ce462462da5f5f24dc0b4150c68ef",
+    "backupDirectory": "/home/xs968799/.pass-placement/20261228T150900Z-phase1-84adc6c9311e-d2e09364/backup/shihoshoshipass.com",
+    "backupExistingFiles": 97,
+    "backupReadbackVerified": true,
+    "placedFiles": [
+      "guides.css",
+      "guides.html",
+      "about.html",
+      "how-to-use.html",
+      "install.html",
+      "exam.html",
+      "study-method.html",
+      "civil-law.html",
+      "real-estate-registration.html",
+      "company-commercial-registration.html",
+      "constitution.html",
+      "criminal-law.html",
+      "civil-procedure.html",
+      "execution-preservation.html",
+      "deposit-scrivener.html",
+      "privacy.html",
+      "contact.html",
+      "sources.html",
+      "index.html",
+      ".htaccess",
+      "service-worker.js"
+    ],
+    "ftpsMatched": 95,
+    "htaccessSha256": "09e94aec95c0b78750dfb520f4af7c8337de85e4c6f5998dff57a09e734a0324",
+    "htaccessFtpVerified": true,
+    "status": "placed-awaiting-https-verification"
+  },
+  "webHttps": {
+    "checkedAtUtc": "2026-12-28T15:25:19.635718+00:00",
+    "domain": "shihoshoshipass.com",
+    "sourceCommit": "84adc6c9311e789b3867bfeebd8b31fc07aaa204",
+    "requestMethod": "GET",
+    "tlsVerificationDisabled": false,
+    "fileCount": 95,
+    "matched": 95,
+    "allMatch": true,
+    "files": [
+      {
+        "path": "about.html",
+        "expectedSha256": "46bc3084e76ceb2f41ae665b8d3f7450d8c8268b9b8a5c2bf1ac832229cdce67",
+        "httpStatus": 200,
+        "sha256": "46bc3084e76ceb2f41ae665b8d3f7450d8c8268b9b8a5c2bf1ac832229cdce67",
+        "bytes": 7969,
+        "match": true
+      },
+      {
+        "path": "app-icons/app-icon.svg",
+        "expectedSha256": "aa311fae9f0c10e57443c10468792fc73a8208a3f520cecfb42d5a87f5b1c56a",
+        "httpStatus": 200,
+        "sha256": "aa311fae9f0c10e57443c10468792fc73a8208a3f520cecfb42d5a87f5b1c56a",
+        "bytes": 587,
+        "match": true
+      },
+      {
+        "path": "app-icons/apple-touch-icon.png",
+        "expectedSha256": "024784e3fd47710310b639e17ee9b15a1b47ada049fc166fd9c9af8b5cec1793",
+        "httpStatus": 200,
+        "sha256": "024784e3fd47710310b639e17ee9b15a1b47ada049fc166fd9c9af8b5cec1793",
+        "bytes": 6603,
+        "match": true
+      },
+      {
+        "path": "app-icons/icon-192.png",
+        "expectedSha256": "cfa509deb92d057fa73570438c85d5b5596b399196e17a5e0a1277eaa7911d09",
+        "httpStatus": 200,
+        "sha256": "cfa509deb92d057fa73570438c85d5b5596b399196e17a5e0a1277eaa7911d09",
+        "bytes": 7040,
+        "match": true
+      },
+      {
+        "path": "app-icons/icon-512.png",
+        "expectedSha256": "3f5bdd5f5cfe25ce027913e020ff0bce2ffc4fc05b99bd7ca5866cd51bfa2716",
+        "httpStatus": 200,
+        "sha256": "3f5bdd5f5cfe25ce027913e020ff0bce2ffc4fc05b99bd7ca5866cd51bfa2716",
+        "bytes": 21659,
+        "match": true
+      },
+      {
+        "path": "app-icons/maskable-512.png",
+        "expectedSha256": "3f5bdd5f5cfe25ce027913e020ff0bce2ffc4fc05b99bd7ca5866cd51bfa2716",
+        "httpStatus": 200,
+        "sha256": "3f5bdd5f5cfe25ce027913e020ff0bce2ffc4fc05b99bd7ca5866cd51bfa2716",
+        "bytes": 21659,
+        "match": true
+      },
+      {
+        "path": "app-privacy/gyoseishoshi.html",
+        "expectedSha256": "ff33f375afc8dc155b0e17227f9b2f930cffdfb7ec20a3ee99658dfcf0e1580b",
+        "httpStatus": 200,
+        "sha256": "ff33f375afc8dc155b0e17227f9b2f930cffdfb7ec20a3ee99658dfcf0e1580b",
+        "bytes": 5887,
+        "match": true
+      },
+      {
+        "path": "app-privacy/shihoshoshi.html",
+        "expectedSha256": "058e4d86aeb38d109d60600f9012695110e95d119b6a7594e3c6e609947c7dc7",
+        "httpStatus": 200,
+        "sha256": "058e4d86aeb38d109d60600f9012695110e95d119b6a7594e3c6e609947c7dc7",
+        "bytes": 10394,
+        "match": true
+      },
+      {
+        "path": "app-privacy/styles.css",
+        "expectedSha256": "3b516a62ce51a600ba78fc62fdf18eef3008565a6a92e684683a1eefea3c9be3",
+        "httpStatus": 200,
+        "sha256": "3b516a62ce51a600ba78fc62fdf18eef3008565a6a92e684683a1eefea3c9be3",
+        "bytes": 504,
+        "match": true
+      },
+      {
+        "path": "app.js",
+        "expectedSha256": "7aeba84b282a5c8762d8ae9549d6cd6185be8763d79227e5f618c9d228e1ba35",
+        "httpStatus": 200,
+        "sha256": "7aeba84b282a5c8762d8ae9549d6cd6185be8763d79227e5f618c9d228e1ba35",
+        "bytes": 13649,
+        "match": true
+      },
+      {
+        "path": "case-law-notes-v1.7.json",
+        "expectedSha256": "5a79cad2a0cddb65dfb83904ffcc41a71b281daff6033792b4d9766f1f663e2c",
+        "httpStatus": 200,
+        "sha256": "5a79cad2a0cddb65dfb83904ffcc41a71b281daff6033792b4d9766f1f663e2c",
+        "bytes": 59038,
+        "match": true
+      },
+      {
+        "path": "case-source-verification-v1.7.json",
+        "expectedSha256": "2c0b53939cdb55fb7b3ebb49a336f4a74dbcadc213902b3bb4e912c848c83a63",
+        "httpStatus": 200,
+        "sha256": "2c0b53939cdb55fb7b3ebb49a336f4a74dbcadc213902b3bb4e912c848c83a63",
+        "bytes": 7035,
+        "match": true
+      },
+      {
+        "path": "civil-law.html",
+        "expectedSha256": "3d6c67820751ccf095fab87b248f0956343ec41d362200dbd6daac4b6c01db4c",
+        "httpStatus": 200,
+        "sha256": "3d6c67820751ccf095fab87b248f0956343ec41d362200dbd6daac4b6c01db4c",
+        "bytes": 7974,
+        "match": true
+      },
+      {
+        "path": "civil-procedure.html",
+        "expectedSha256": "e59c35f7bc3a8402b006484bb64c86894f23443eb16ff8a7eb1600cfdcfe5789",
+        "httpStatus": 200,
+        "sha256": "e59c35f7bc3a8402b006484bb64c86894f23443eb16ff8a7eb1600cfdcfe5789",
+        "bytes": 8286,
+        "match": true
+      },
+      {
+        "path": "company-commercial-registration.html",
+        "expectedSha256": "353ee3e5aa40b9dae38fe3ff3e05062d050df2bf3b50cfcbe8d2e270e6ae9957",
+        "httpStatus": 200,
+        "sha256": "353ee3e5aa40b9dae38fe3ff3e05062d050df2bf3b50cfcbe8d2e270e6ae9957",
+        "bytes": 8367,
+        "match": true
+      },
+      {
+        "path": "constitution.html",
+        "expectedSha256": "609b4ee2559193873ac6d59b1c0fbd94c716668cf52f1c2cb4cd1d6d50701361",
+        "httpStatus": 200,
+        "sha256": "609b4ee2559193873ac6d59b1c0fbd94c716668cf52f1c2cb4cd1d6d50701361",
+        "bytes": 8023,
+        "match": true
+      },
+      {
+        "path": "contact.html",
+        "expectedSha256": "c0ae339c90bfbe701296a8b83e1ff6a1a048aa898a267930466984429c86ecdd",
+        "httpStatus": 200,
+        "sha256": "c0ae339c90bfbe701296a8b83e1ff6a1a048aa898a267930466984429c86ecdd",
+        "bytes": 5287,
+        "match": true
+      },
+      {
+        "path": "criminal-law.html",
+        "expectedSha256": "f14d44f5c24086963695adaab289916712bfa40eee823ecfdba9a010f4c5fb0c",
+        "httpStatus": 200,
+        "sha256": "f14d44f5c24086963695adaab289916712bfa40eee823ecfdba9a010f4c5fb0c",
+        "bytes": 8275,
+        "match": true
+      },
+      {
+        "path": "data.js",
+        "expectedSha256": "5364d589c43f89eec0d989ec75dddcdad5f1af5c2a5104c410e2a903026d5698",
+        "httpStatus": 200,
+        "sha256": "5364d589c43f89eec0d989ec75dddcdad5f1af5c2a5104c410e2a903026d5698",
+        "bytes": 49699,
+        "match": true
+      },
+      {
+        "path": "data/base.js",
+        "expectedSha256": "6932faa0f00981d67ae91e68928c4e3d393e622b3fed198320f8c9abb1706837",
+        "httpStatus": 200,
+        "sha256": "6932faa0f00981d67ae91e68928c4e3d393e622b3fed198320f8c9abb1706837",
+        "bytes": 54661,
+        "match": true
+      },
+      {
+        "path": "data/cases.js",
+        "expectedSha256": "e8432b003d77769c51bf9d1665635fa93258cc9a1e4f8912c10ac562aae3c5ec",
+        "httpStatus": 200,
+        "sha256": "e8432b003d77769c51bf9d1665635fa93258cc9a1e4f8912c10ac562aae3c5ec",
+        "bytes": 49353,
+        "match": true
+      },
+      {
+        "path": "data/init.js",
+        "expectedSha256": "2bdf270fb90267a1bc702565c26bfa0d5d4cdb68e7e3a0708c216949f0d593b3",
+        "httpStatus": 200,
+        "sha256": "2bdf270fb90267a1bc702565c26bfa0d5d4cdb68e7e3a0708c216949f0d593b3",
+        "bytes": 121,
+        "match": true
+      },
+      {
+        "path": "data/lesson-notes.js",
+        "expectedSha256": "5ed47b8271d4457f1300a4e9da5981639ec6939cf3c3786ba38fe7079bd2621a",
+        "httpStatus": 200,
+        "sha256": "5ed47b8271d4457f1300a4e9da5981639ec6939cf3c3786ba38fe7079bd2621a",
+        "bytes": 9411,
+        "match": true
+      },
+      {
+        "path": "data/lessons.js",
+        "expectedSha256": "51a07415726719d24b76356d28839f3c336a2218cb5c934fab68e524bfd95954",
+        "httpStatus": 200,
+        "sha256": "51a07415726719d24b76356d28839f3c336a2218cb5c934fab68e524bfd95954",
+        "bytes": 110452,
+        "match": true
+      },
+      {
+        "path": "data/past-exams.js",
+        "expectedSha256": "454fde50c85a6fa8fb35c44bb953cdb7e405f791155a6e8a2fcb2ddde6f167bb",
+        "httpStatus": 200,
+        "sha256": "454fde50c85a6fa8fb35c44bb953cdb7e405f791155a6e8a2fcb2ddde6f167bb",
+        "bytes": 1826390,
+        "match": true
+      },
+      {
+        "path": "data/questions/civil.js",
+        "expectedSha256": "404cf7e69fca125c507fe083739a30677dc55e75cbfe3b2a572c55dc6fb4cda8",
+        "httpStatus": 200,
+        "sha256": "404cf7e69fca125c507fe083739a30677dc55e75cbfe3b2a572c55dc6fb4cda8",
+        "bytes": 618519,
+        "match": true
+      },
+      {
+        "path": "data/questions/civilprocedure.js",
+        "expectedSha256": "8960f2a74a2b300999487db298e636051909834713fc7328c5258a420e7c34bc",
+        "httpStatus": 200,
+        "sha256": "8960f2a74a2b300999487db298e636051909834713fc7328c5258a420e7c34bc",
+        "bytes": 147232,
+        "match": true
+      },
+      {
+        "path": "data/questions/commercialreg.js",
+        "expectedSha256": "3524a466987f2e916a92c698094c77ec0730ee0cbe7076f5c56cd8ec51a258ae",
+        "httpStatus": 200,
+        "sha256": "3524a466987f2e916a92c698094c77ec0730ee0cbe7076f5c56cd8ec51a258ae",
+        "bytes": 296056,
+        "match": true
+      },
+      {
+        "path": "data/questions/company.js",
+        "expectedSha256": "9e1a0ddb24e5d01986449c7baa8528a7007341bd711d04c8d9c4d1b04440e700",
+        "httpStatus": 200,
+        "sha256": "9e1a0ddb24e5d01986449c7baa8528a7007341bd711d04c8d9c4d1b04440e700",
+        "bytes": 254904,
+        "match": true
+      },
+      {
+        "path": "data/questions/constitution.js",
+        "expectedSha256": "93694e0df1cb4a4d461bf86f7e8633c63d0ed8eb2fdb9712165a28c778543847",
+        "httpStatus": 200,
+        "sha256": "93694e0df1cb4a4d461bf86f7e8633c63d0ed8eb2fdb9712165a28c778543847",
+        "bytes": 94610,
+        "match": true
+      },
+      {
+        "path": "data/questions/criminal.js",
+        "expectedSha256": "9feff57e15dc266a9a381ff3d471517f06d885610e9b65c56fbbf6b89cdb4b44",
+        "httpStatus": 200,
+        "sha256": "9feff57e15dc266a9a381ff3d471517f06d885610e9b65c56fbbf6b89cdb4b44",
+        "bytes": 93229,
+        "match": true
+      },
+      {
+        "path": "data/questions/deposit.js",
+        "expectedSha256": "5ee07b013b64d9907bbc6cfa393d975756f15833fc7066e4eba44a9a1591bcf8",
+        "httpStatus": 200,
+        "sha256": "5ee07b013b64d9907bbc6cfa393d975756f15833fc7066e4eba44a9a1591bcf8",
+        "bytes": 89043,
+        "match": true
+      },
+      {
+        "path": "data/questions/execution.js",
+        "expectedSha256": "c06008d991c7f739c6642010f86604d6439ed3ec5d402fef9bb84c480f53514f",
+        "httpStatus": 200,
+        "sha256": "c06008d991c7f739c6642010f86604d6439ed3ec5d402fef9bb84c480f53514f",
+        "bytes": 29637,
+        "match": true
+      },
+      {
+        "path": "data/questions/preservation.js",
+        "expectedSha256": "7db7fcffabfea30977ca0f2fc948933b0795a111c21403419c0cab2613340589",
+        "httpStatus": 200,
+        "sha256": "7db7fcffabfea30977ca0f2fc948933b0795a111c21403419c0cab2613340589",
+        "bytes": 27973,
+        "match": true
+      },
+      {
+        "path": "data/questions/realestate.js",
+        "expectedSha256": "12dd5e83cf2894004e2639d1861b319ce23756351e9e0c6fdbf504169c4b2f5f",
+        "httpStatus": 200,
+        "sha256": "12dd5e83cf2894004e2639d1861b319ce23756351e9e0c6fdbf504169c4b2f5f",
+        "bytes": 617803,
+        "match": true
+      },
+      {
+        "path": "data/questions/scrivener.js",
+        "expectedSha256": "f3a5f6b3099b6503e77ddd159c542a273669b665d7e0ce535a7a41434628c37c",
+        "httpStatus": 200,
+        "sha256": "f3a5f6b3099b6503e77ddd159c542a273669b665d7e0ce535a7a41434628c37c",
+        "bytes": 29561,
+        "match": true
+      },
+      {
+        "path": "data/reinforcement.js",
+        "expectedSha256": "910f6702e44ff46d433fe81b278197b79b9836525cb1631a26f9adb3b836d0ad",
+        "httpStatus": 200,
+        "sha256": "910f6702e44ff46d433fe81b278197b79b9836525cb1631a26f9adb3b836d0ad",
+        "bytes": 14320,
+        "match": true
+      },
+      {
+        "path": "data/subjects.js",
+        "expectedSha256": "a92f522df13f9e19515fc02673d06548afd6aadb4c633b53357f62820f9d85a6",
+        "httpStatus": 200,
+        "sha256": "a92f522df13f9e19515fc02673d06548afd6aadb4c633b53357f62820f9d85a6",
+        "bytes": 12486,
+        "match": true
+      },
+      {
+        "path": "deposit-scrivener.html",
+        "expectedSha256": "6db5687765aad6b687aa47fdd34de86f4821c80d8a141f86908863ee6362aa39",
+        "httpStatus": 200,
+        "sha256": "6db5687765aad6b687aa47fdd34de86f4821c80d8a141f86908863ee6362aa39",
+        "bytes": 7908,
+        "match": true
+      },
+      {
+        "path": "design-v1.9.css",
+        "expectedSha256": "1b137065082abd0c77232370547482028691affd558a8bbd8ead9c50dd6cfe58",
+        "httpStatus": 200,
+        "sha256": "1b137065082abd0c77232370547482028691affd558a8bbd8ead9c50dd6cfe58",
+        "bytes": 4865,
+        "match": true
+      },
+      {
+        "path": "exam.html",
+        "expectedSha256": "3b099b0c1d83f30d7976e3fe7db32d4288125a480dd034726d4c01af495444e7",
+        "httpStatus": 200,
+        "sha256": "3b099b0c1d83f30d7976e3fe7db32d4288125a480dd034726d4c01af495444e7",
+        "bytes": 10439,
+        "match": true
+      },
+      {
+        "path": "execution-preservation.html",
+        "expectedSha256": "6d17b4cfaf3b9cd4a9bbca07097617f22cc3d25612d063df902f10f1c09e51f3",
+        "httpStatus": 200,
+        "sha256": "6d17b4cfaf3b9cd4a9bbca07097617f22cc3d25612d063df902f10f1c09e51f3",
+        "bytes": 8104,
+        "match": true
+      },
+      {
+        "path": "guides.css",
+        "expectedSha256": "8b206692897ba97a6124c54acaf1066bb6526345a49b0a665f10d3a441d93f31",
+        "httpStatus": 200,
+        "sha256": "8b206692897ba97a6124c54acaf1066bb6526345a49b0a665f10d3a441d93f31",
+        "bytes": 5398,
+        "match": true
+      },
+      {
+        "path": "guides.html",
+        "expectedSha256": "2f4807f400347e753756a9f6745be11a58dc692286687d317b2cd61f34e47626",
+        "httpStatus": 200,
+        "sha256": "2f4807f400347e753756a9f6745be11a58dc692286687d317b2cd61f34e47626",
+        "bytes": 9909,
+        "match": true
+      },
+      {
+        "path": "how-to-use.html",
+        "expectedSha256": "82d08ce6b14fdddc4c613c33669e1623a5fe97757cd3f4cf2c214dd4200a44df",
+        "httpStatus": 200,
+        "sha256": "82d08ce6b14fdddc4c613c33669e1623a5fe97757cd3f4cf2c214dd4200a44df",
+        "bytes": 8322,
+        "match": true
+      },
+      {
+        "path": "index.html",
+        "expectedSha256": "bd86b649d0bddae19fb630aaacf5319a95d58d67d898a5d148595f09d89e3b62",
+        "httpStatus": 200,
+        "sha256": "bd86b649d0bddae19fb630aaacf5319a95d58d67d898a5d148595f09d89e3b62",
+        "bytes": 16752,
+        "match": true
+      },
+      {
+        "path": "install.html",
+        "expectedSha256": "bf9b798d4993a8c58bfd1365297c5dfef586a2153acfef87c11a00bf36f627df",
+        "httpStatus": 200,
+        "sha256": "bf9b798d4993a8c58bfd1365297c5dfef586a2153acfef87c11a00bf36f627df",
+        "bytes": 8963,
+        "match": true
+      },
+      {
+        "path": "js/amendments.js",
+        "expectedSha256": "fb694bd8d655c24ead136668b10da4141e2350c85e7c56f041f30101a3cdbbd6",
+        "httpStatus": 200,
+        "sha256": "fb694bd8d655c24ead136668b10da4141e2350c85e7c56f041f30101a3cdbbd6",
+        "bytes": 2121,
+        "match": true
+      },
+      {
+        "path": "js/article-links.js",
+        "expectedSha256": "27ea3d27008bcc69fc6afd34a81e8d143929912682514ca72c0c8a2b5bb3d180",
+        "httpStatus": 200,
+        "sha256": "27ea3d27008bcc69fc6afd34a81e8d143929912682514ca72c0c8a2b5bb3d180",
+        "bytes": 7812,
+        "match": true
+      },
+      {
+        "path": "js/casebook.js",
+        "expectedSha256": "230593e23fbad097a66fb6a7d9c6d24a017819a57affdbb808f71b48ca6e1d75",
+        "httpStatus": 200,
+        "sha256": "230593e23fbad097a66fb6a7d9c6d24a017819a57affdbb808f71b48ca6e1d75",
+        "bytes": 9203,
+        "match": true
+      },
+      {
+        "path": "js/learning.js",
+        "expectedSha256": "08a37dde376101155eac2e4a4568fed8206c7b18dad141cc9f028e8c6cb14330",
+        "httpStatus": 200,
+        "sha256": "08a37dde376101155eac2e4a4568fed8206c7b18dad141cc9f028e8c6cb14330",
+        "bytes": 10545,
+        "match": true
+      },
+      {
+        "path": "js/library.js",
+        "expectedSha256": "b53749b208135a2b6bb5096fc94a2c5b81175c1908e2d71c1750a8b3cefc35dd",
+        "httpStatus": 200,
+        "sha256": "b53749b208135a2b6bb5096fc94a2c5b81175c1908e2d71c1750a8b3cefc35dd",
+        "bytes": 5078,
+        "match": true
+      },
+      {
+        "path": "js/past-exams.js",
+        "expectedSha256": "a387a9587583516546263e4166372e09f4fa94994cfd6c848db7e8a6f8dfced5",
+        "httpStatus": 200,
+        "sha256": "a387a9587583516546263e4166372e09f4fa94994cfd6c848db7e8a6f8dfced5",
+        "bytes": 6082,
+        "match": true
+      },
+      {
+        "path": "js/pwa.js",
+        "expectedSha256": "466a11565627b7f96663e2fa6ad5172993cd0157d8394f9f3535f6ec7b037474",
+        "httpStatus": 200,
+        "sha256": "466a11565627b7f96663e2fa6ad5172993cd0157d8394f9f3535f6ec7b037474",
+        "bytes": 2708,
+        "match": true
+      },
+      {
+        "path": "js/question-quality.js",
+        "expectedSha256": "1b3901c38562941d134d705edcf1a7bc9f371dc9e0aaf860afab1d3dba016506",
+        "httpStatus": 200,
+        "sha256": "1b3901c38562941d134d705edcf1a7bc9f371dc9e0aaf860afab1d3dba016506",
+        "bytes": 2453,
+        "match": true
+      },
+      {
+        "path": "js/resume.js",
+        "expectedSha256": "fcff8a8c68bb47a2eda67e44eaf07634fe282d6c36867cc6d6b8ab9f73d73d3c",
+        "httpStatus": 200,
+        "sha256": "fcff8a8c68bb47a2eda67e44eaf07634fe282d6c36867cc6d6b8ab9f73d73d3c",
+        "bytes": 29249,
+        "match": true
+      },
+      {
+        "path": "js/storage.js",
+        "expectedSha256": "38b9675ce6e2365b1226a567a3a094f4f5a08f979aae0de239814d4679f9f045",
+        "httpStatus": 200,
+        "sha256": "38b9675ce6e2365b1226a567a3a094f4f5a08f979aae0de239814d4679f9f045",
+        "bytes": 477,
+        "match": true
+      },
+      {
+        "path": "js/study-tools.js",
+        "expectedSha256": "2618bfa8393697e9837466fd9439d3b7ab6891d11c8594d895107957bab122ef",
+        "httpStatus": 200,
+        "sha256": "2618bfa8393697e9837466fd9439d3b7ab6891d11c8594d895107957bab122ef",
+        "bytes": 11796,
+        "match": true
+      },
+      {
+        "path": "js/subjects.js",
+        "expectedSha256": "c315d1c132843bfa4cc6c21a13bfb56154026e97f38325ecabb9985ec74f5efa",
+        "httpStatus": 200,
+        "sha256": "c315d1c132843bfa4cc6c21a13bfb56154026e97f38325ecabb9985ec74f5efa",
+        "bytes": 11350,
+        "match": true
+      },
+      {
+        "path": "law-amendment-catalog.json",
+        "expectedSha256": "9c8e5e5a00f1278bb4d6532f9d90b399d812afe5ca8dbc846c0cb2dcab842156",
+        "httpStatus": 200,
+        "sha256": "9c8e5e5a00f1278bb4d6532f9d90b399d812afe5ca8dbc846c0cb2dcab842156",
+        "bytes": 7959,
+        "match": true
+      },
+      {
+        "path": "manifest.webmanifest",
+        "expectedSha256": "5a1d7a8852f7f4312632d48b26f5d3ed47f497a8c8d87d8e218642d4ce05b21a",
+        "httpStatus": 200,
+        "sha256": "5a1d7a8852f7f4312632d48b26f5d3ed47f497a8c8d87d8e218642d4ce05b21a",
+        "bytes": 778,
+        "match": true
+      },
+      {
+        "path": "past-exam-essay-explanations.json",
+        "expectedSha256": "0aad036e5d878ac863bf341d56ffb20deec0e2cc10309db61076c8786e2afc98",
+        "httpStatus": 200,
+        "sha256": "0aad036e5d878ac863bf341d56ffb20deec0e2cc10309db61076c8786e2afc98",
+        "bytes": 426561,
+        "match": true
+      },
+      {
+        "path": "past-exam-explanation-ledger.json",
+        "expectedSha256": "d325b42e1f297ddd5d1954660538fc9f4c853e44533f09dc68e51205d21252fc",
+        "httpStatus": 200,
+        "sha256": "d325b42e1f297ddd5d1954660538fc9f4c853e44533f09dc68e51205d21252fc",
+        "bytes": 1573471,
+        "match": true
+      },
+      {
+        "path": "past-exams/r400.pdf",
+        "expectedSha256": "6caf58ed85cbde876ea5c9ade7dd7266e4dab029043f50538d0b1077f322e94a",
+        "httpStatus": 200,
+        "sha256": "6caf58ed85cbde876ea5c9ade7dd7266e4dab029043f50538d0b1077f322e94a",
+        "bytes": 15338,
+        "match": true
+      },
+      {
+        "path": "past-exams/r401.pdf",
+        "expectedSha256": "6fcdbc320d84eb6a881d1fc87cf862a8253788b0ccceb35ed29527dace35799f",
+        "httpStatus": 200,
+        "sha256": "6fcdbc320d84eb6a881d1fc87cf862a8253788b0ccceb35ed29527dace35799f",
+        "bytes": 396289,
+        "match": true
+      },
+      {
+        "path": "past-exams/r402.pdf",
+        "expectedSha256": "fa4075748db4f4dd132c178681b9c8d02d36c7419a33e8c35013d4dc46f589ec",
+        "httpStatus": 200,
+        "sha256": "fa4075748db4f4dd132c178681b9c8d02d36c7419a33e8c35013d4dc46f589ec",
+        "bytes": 527539,
+        "match": true
+      },
+      {
+        "path": "past-exams/r500.pdf",
+        "expectedSha256": "29748524481c3c32d36fbfeb09bb25f91bd78506ea65b11bdfb5dca2dbcc3845",
+        "httpStatus": 200,
+        "sha256": "29748524481c3c32d36fbfeb09bb25f91bd78506ea65b11bdfb5dca2dbcc3845",
+        "bytes": 15401,
+        "match": true
+      },
+      {
+        "path": "past-exams/r501.pdf",
+        "expectedSha256": "5689266430975736db99ef74fbb6a32a924b449811d855c28c5c22c57b62419f",
+        "httpStatus": 200,
+        "sha256": "5689266430975736db99ef74fbb6a32a924b449811d855c28c5c22c57b62419f",
+        "bytes": 1210962,
+        "match": true
+      },
+      {
+        "path": "past-exams/r502.pdf",
+        "expectedSha256": "1b5220a7f69939d6f6d3a4eed57b4842c74227442ba2cbc1232983f62db7ade1",
+        "httpStatus": 200,
+        "sha256": "1b5220a7f69939d6f6d3a4eed57b4842c74227442ba2cbc1232983f62db7ade1",
+        "bytes": 1857385,
+        "match": true
+      },
+      {
+        "path": "past-exams/r600.pdf",
+        "expectedSha256": "f188ea6c5bb3bf837114a1064d9f34e3804e96ee1539ed3088618bd29fab5951",
+        "httpStatus": 200,
+        "sha256": "f188ea6c5bb3bf837114a1064d9f34e3804e96ee1539ed3088618bd29fab5951",
+        "bytes": 15114,
+        "match": true
+      },
+      {
+        "path": "past-exams/r601.pdf",
+        "expectedSha256": "3bf7c65b0bbcf83e514439fbb7b3a87959ee7acba0602e605fc5a1249d80621c",
+        "httpStatus": 200,
+        "sha256": "3bf7c65b0bbcf83e514439fbb7b3a87959ee7acba0602e605fc5a1249d80621c",
+        "bytes": 1232124,
+        "match": true
+      },
+      {
+        "path": "past-exams/r602.pdf",
+        "expectedSha256": "42da7d490b2e78fd223573514d7d218a61f9f10f029881ac40c2021805ae0524",
+        "httpStatus": 200,
+        "sha256": "42da7d490b2e78fd223573514d7d218a61f9f10f029881ac40c2021805ae0524",
+        "bytes": 2094834,
+        "match": true
+      },
+      {
+        "path": "past-exams/r700.pdf",
+        "expectedSha256": "9629c953f32f25c588a7d0d518c9191e9e808ef322bcffefde04d31ae84d534e",
+        "httpStatus": 200,
+        "sha256": "9629c953f32f25c588a7d0d518c9191e9e808ef322bcffefde04d31ae84d534e",
+        "bytes": 72631,
+        "match": true
+      },
+      {
+        "path": "past-exams/r701.pdf",
+        "expectedSha256": "333d5110473a2d88685cedf745e597a6be98110379fe2a18e0938f6ca4c31086",
+        "httpStatus": 200,
+        "sha256": "333d5110473a2d88685cedf745e597a6be98110379fe2a18e0938f6ca4c31086",
+        "bytes": 914004,
+        "match": true
+      },
+      {
+        "path": "past-exams/r702.pdf",
+        "expectedSha256": "b7d2c286ec6f13ed6232a40f2fcb32476ce511ae90c000bd2d365f89496498ac",
+        "httpStatus": 200,
+        "sha256": "b7d2c286ec6f13ed6232a40f2fcb32476ce511ae90c000bd2d365f89496498ac",
+        "bytes": 1310393,
+        "match": true
+      },
+      {
+        "path": "past-exams/r800.pdf",
+        "expectedSha256": "29f61093dea859a2e5450cbda6cc6bbe3a39f0e3a707bc5b619d5643a7061689",
+        "httpStatus": 200,
+        "sha256": "29f61093dea859a2e5450cbda6cc6bbe3a39f0e3a707bc5b619d5643a7061689",
+        "bytes": 66883,
+        "match": true
+      },
+      {
+        "path": "past-exams/r801.pdf",
+        "expectedSha256": "82ed601ba6f3a5157b9381d7018068aa1adced1ad00a544235ed7398531c1dcc",
+        "httpStatus": 200,
+        "sha256": "82ed601ba6f3a5157b9381d7018068aa1adced1ad00a544235ed7398531c1dcc",
+        "bytes": 1315608,
+        "match": true
+      },
+      {
+        "path": "past-exams/r802.pdf",
+        "expectedSha256": "aff963e9ab72b4ad5118b9ea476985b1c9eeb98641be5dd046c65a8db50ebef4",
+        "httpStatus": 200,
+        "sha256": "aff963e9ab72b4ad5118b9ea476985b1c9eeb98641be5dd046c65a8db50ebef4",
+        "bytes": 2123882,
+        "match": true
+      },
+      {
+        "path": "privacy.html",
+        "expectedSha256": "6d377c451d300770ecb1f05fca28c48fcb2106fab8f60adc6cbd6a1e748f49f9",
+        "httpStatus": 200,
+        "sha256": "6d377c451d300770ecb1f05fca28c48fcb2106fab8f60adc6cbd6a1e748f49f9",
+        "bytes": 5873,
+        "match": true
+      },
+      {
+        "path": "question-expansion-v1.6.json",
+        "expectedSha256": "1a3634e8e241ba959fa203b2b76a21ce1f97a041639e002480336e21ae809b97",
+        "httpStatus": 200,
+        "sha256": "1a3634e8e241ba959fa203b2b76a21ce1f97a041639e002480336e21ae809b97",
+        "bytes": 2297104,
+        "match": true
+      },
+      {
+        "path": "question-reinforcement-v1.9.1.json",
+        "expectedSha256": "e47588facf0e465ba6f63ff909d1439332619b0832d69b65a43f10b34b6e5853",
+        "httpStatus": 200,
+        "sha256": "e47588facf0e465ba6f63ff909d1439332619b0832d69b65a43f10b34b6e5853",
+        "bytes": 15992,
+        "match": true
+      },
+      {
+        "path": "real-estate-registration.html",
+        "expectedSha256": "e3b3a8ccc6c431a84920b42c86ae1ad2e293cbca76be91a749241cdd315862fe",
+        "httpStatus": 200,
+        "sha256": "e3b3a8ccc6c431a84920b42c86ae1ad2e293cbca76be91a749241cdd315862fe",
+        "bytes": 7993,
+        "match": true
+      },
+      {
+        "path": "robots.txt",
+        "expectedSha256": "0e898aa591b01384973479696b71027babc98626bf2c89bc67df29138a4f1448",
+        "httpStatus": 200,
+        "sha256": "0e898aa591b01384973479696b71027babc98626bf2c89bc67df29138a4f1448",
+        "bytes": 72,
+        "match": true
+      },
+      {
+        "path": "service-worker.js",
+        "expectedSha256": "af3ec715738df2953e55a642c6dc833c4e60653247adc317186584035d6fc134",
+        "httpStatus": 200,
+        "sha256": "af3ec715738df2953e55a642c6dc833c4e60653247adc317186584035d6fc134",
+        "bytes": 3807,
+        "match": true
+      },
+      {
+        "path": "sitemap.xml",
+        "expectedSha256": "17a29b3c5d687b8ed8db2a3df245eba06eec54670b0be011b5d5dcd5602a3122",
+        "httpStatus": 200,
+        "sha256": "17a29b3c5d687b8ed8db2a3df245eba06eec54670b0be011b5d5dcd5602a3122",
+        "bytes": 1356,
+        "match": true
+      },
+      {
+        "path": "sources.html",
+        "expectedSha256": "fbd141fe53e5208a7e7bae0da272c375364df15d7c99a9557cddf9d323af450a",
+        "httpStatus": 200,
+        "sha256": "fbd141fe53e5208a7e7bae0da272c375364df15d7c99a9557cddf9d323af450a",
+        "bytes": 6821,
+        "match": true
+      },
+      {
+        "path": "study-content-v1.6.json",
+        "expectedSha256": "d481a812000dc49b9afeb221c1157e5883c76ae1449c4a6476e185e0cfaa3d9c",
+        "httpStatus": 200,
+        "sha256": "d481a812000dc49b9afeb221c1157e5883c76ae1449c4a6476e185e0cfaa3d9c",
+        "bytes": 129163,
+        "match": true
+      },
+      {
+        "path": "study-method.html",
+        "expectedSha256": "24b85280c25a912e9cc0f6e5220da7b1cf75b4f2ed36f3178a83ac31828706cd",
+        "httpStatus": 200,
+        "sha256": "24b85280c25a912e9cc0f6e5220da7b1cf75b4f2ed36f3178a83ac31828706cd",
+        "bytes": 9349,
+        "match": true
+      },
+      {
+        "path": "styles.css",
+        "expectedSha256": "b42214165584cbc5a67c9d4bf7eba97ff31f4934e4490ba9c11cb1f8f2488fd7",
+        "httpStatus": 200,
+        "sha256": "b42214165584cbc5a67c9d4bf7eba97ff31f4934e4490ba9c11cb1f8f2488fd7",
+        "bytes": 13111,
+        "match": true
+      },
+      {
+        "path": "verification-v1.6.json",
+        "expectedSha256": "a55b6f9163e636888bdefbd0025feb554bb75c541d4a79302997b7619a79f688",
+        "httpStatus": 200,
+        "sha256": "a55b6f9163e636888bdefbd0025feb554bb75c541d4a79302997b7619a79f688",
+        "bytes": 2311,
+        "match": true
+      },
+      {
+        "path": "verification-v1.7.json",
+        "expectedSha256": "ec9ea4e5464cb174cc60035b3e973b3f45f73ceac99560abfa03e5c14f0570a2",
+        "httpStatus": 200,
+        "sha256": "ec9ea4e5464cb174cc60035b3e973b3f45f73ceac99560abfa03e5c14f0570a2",
+        "bytes": 1118,
+        "match": true
+      },
+      {
+        "path": "verification-v1.8.1.json",
+        "expectedSha256": "253a16b3844541187bce33664960f1b950f9aff5af1d2460d29b66626de9a2fd",
+        "httpStatus": 200,
+        "sha256": "253a16b3844541187bce33664960f1b950f9aff5af1d2460d29b66626de9a2fd",
+        "bytes": 1235,
+        "match": true
+      },
+      {
+        "path": "verification-v1.8.2.json",
+        "expectedSha256": "bd2a135556b8f5bda45aa3369e3bd8baaf64ddb92c26e3e792997c460089a4b0",
+        "httpStatus": 200,
+        "sha256": "bd2a135556b8f5bda45aa3369e3bd8baaf64ddb92c26e3e792997c460089a4b0",
+        "bytes": 1489,
+        "match": true
+      },
+      {
+        "path": "verification-v1.8.3.json",
+        "expectedSha256": "6225774e40ee74f0fe8c3970c7287af1d46fcacc3315d3934b23b8b292eee005",
+        "httpStatus": 200,
+        "sha256": "6225774e40ee74f0fe8c3970c7287af1d46fcacc3315d3934b23b8b292eee005",
+        "bytes": 1339,
+        "match": true
+      },
+      {
+        "path": "verification-v1.8.json",
+        "expectedSha256": "8a0d5b52fcc3612286e8bb6738440e3023ea2efab90097164c669a10ffa80b98",
+        "httpStatus": 200,
+        "sha256": "8a0d5b52fcc3612286e8bb6738440e3023ea2efab90097164c669a10ffa80b98",
+        "bytes": 1134,
+        "match": true
+      }
+    ],
+    "remoteChangesPerformed": false
+  },
+  "technicalLive": {
+    "passed": true,
+    "tlsVerificationDisabled": false,
+    "robotsAllowsPagesCssJs": true,
+    "sitemapUrls200": 18,
+    "lastmodUnchanged": true,
+    "uniqueTitlesDescriptions": 18,
+    "selfCanonicals": 18,
+    "unintendedNoindexNofollow": false,
+    "commonNavigationPages": 18,
+    "internalLinksAndFragmentsChecked": 431,
+    "normalizedVariants": [
+      {
+        "url": "http://shihoshoshipass.com/",
+        "final": "https://shihoshoshipass.com/",
+        "status": 200
+      },
+      {
+        "url": "http://shihoshoshipass.com/guides.html?source=phase1",
+        "final": "https://shihoshoshipass.com/guides.html?source=phase1",
+        "status": 200
+      },
+      {
+        "url": "http://shihoshoshipass.com/privacy.html",
+        "final": "https://shihoshoshipass.com/privacy.html",
+        "status": 200
+      },
+      {
+        "url": "http://www.shihoshoshipass.com/",
+        "final": "https://shihoshoshipass.com/",
+        "status": 200
+      },
+      {
+        "url": "http://www.shihoshoshipass.com/guides.html?source=phase1",
+        "final": "https://shihoshoshipass.com/guides.html?source=phase1",
+        "status": 200
+      },
+      {
+        "url": "http://www.shihoshoshipass.com/privacy.html",
+        "final": "https://shihoshoshipass.com/privacy.html",
+        "status": 200
+      },
+      {
+        "url": "https://www.shihoshoshipass.com/",
+        "final": "https://shihoshoshipass.com/",
+        "status": 200
+      },
+      {
+        "url": "https://www.shihoshoshipass.com/guides.html?source=phase1",
+        "final": "https://shihoshoshipass.com/guides.html?source=phase1",
+        "status": 200
+      },
+      {
+        "url": "https://www.shihoshoshipass.com/privacy.html",
+        "final": "https://shihoshoshipass.com/privacy.html",
+        "status": 200
+      }
+    ],
+    "indexHtmlNormalized": true,
+    "healthz": {
+      "status": 200,
+      "ok": true
+    }
+  },
+  "direct301": [
+    {
+      "url": "http://shihoshoshipass.com/",
+      "status": 301,
+      "location": "https://shihoshoshipass.com/"
+    },
+    {
+      "url": "http://www.shihoshoshipass.com/",
+      "status": 301,
+      "location": "https://shihoshoshipass.com/"
+    },
+    {
+      "url": "https://www.shihoshoshipass.com/",
+      "status": 301,
+      "location": "https://shihoshoshipass.com/"
+    },
+    {
+      "url": "https://shihoshoshipass.com/index.html?source=phase1",
+      "status": 301,
+      "location": "https://shihoshoshipass.com/?source=phase1"
+    }
+  ],
+  "appBuild": {
+    "source_commit": "c6a952497ed4b1d82bac61087df54824e537361e",
+    "build_run": 52321636740,
+    "package": "com.shihoshoshipass.app",
+    "versionCode": 8,
+    "versionName": "1.2.2",
+    "ci_manifest_checksums_verified": 7,
+    "learning_js_identical_to_v7": 32,
+    "public_assets_changed": [
+      "base/assets/public/app.js",
+      "base/assets/public/build-info.json",
+      "base/assets/public/study/contact.html",
+      "base/assets/public/study/index.html",
+      "base/assets/public/study/privacy.html",
+      "base/assets/public/study/sources.html"
+    ],
+    "public_assets_added": [
+      "base/assets/public/study/app-icons/apple-touch-icon.png",
+      "base/assets/public/study/app-icons/icon-192.png",
+      "base/assets/public/study/guides.css"
+    ],
+    "public_assets_removed": [
+      "base/assets/public/study/icons/apple-touch-icon.png",
+      "base/assets/public/study/icons/icon-192.png"
+    ],
+    "bundled_study_files": 41,
+    "pinned_web_source": "84adc6c9311e789b3867bfeebd8b31fc07aaa204",
+    "web_tar_files_verified": 46,
+    "native_insets_config_verified": true,
+    "native_insets_class_present": true,
+    "upload_certificate_sha256": "0b9702d3ea6853d3c867fee29272e10cccd52354cf2bdfbe85a37e1c9f23b5cd",
+    "signature_verified": true,
+    "signed_payload_identical_to_unsigned": true,
+    "signed_aab_size": 7239873,
+    "signed_aab_sha256": "c0a5d7070459fb57aec4a5d3fa9511cbd102050a7e08af423c11fc861649ef8f",
+    "unsigned_aab_sha256": "444dd30af6da93ec0286ad146fa8c43b31e13280e423e974fe15ad5c9226be72"
+  },
+  "tests": {
+    "webUnitContentResumeGuidesAndSiteQuality": "PASS",
+    "siteQualityPages": 18,
+    "sourceInternalLinksAndFragments": 536,
+    "deployedInternalLinksAndFragments": 431,
+    "articleBodiesUnchanged": 8,
+    "placementPython": 19,
+    "mobileUnit": 10,
+    "mobileAutomation": 83,
+    "nativeJvmTests": 2,
+    "nativeInsetScenarios": 10,
+    "nativeStoreDispatchScenarios": 6,
+    "phpInstallerIntegration": 11,
+    "reviewerEntryTextPositionAndRoute": "unchanged; source comparison and built-app test passed",
+    "reviewerLoginLogoutRevocationAndHistory": "PASS",
+    "appGuideButtonsAndPrivacyLinks": "PASS",
+    "localBrowserWebViewports": [
+      360,
+      390,
+      1280
+    ],
+    "localBrowserApps": [
+      "shihoshoshi",
+      "gyoseishoshi"
+    ],
+    "liveBrowserPageViewportChecks": 36
+  },
+  "retained": {
+    "robotsAndSitemapBytesUnchanged": true,
+    "appPrivacyFilesAndDeletionSectionUnchanged": true,
+    "adsTxtUnchanged": true,
+    "allStudyJavaScriptIdenticalToV7": 32,
+    "reviewerAccessUnchanged": true,
+    "referralBenefitsEnabled": false,
+    "connectionTestUiEnabled": false,
+    "adsCodeAdded": false,
+    "adSenseResubmitted": false,
+    "dnsSslChanged": false,
+    "alphaBetaProductionChanged": false,
+    "prMerged": false
+  },
+  "reflection": {
+    "publicWeb": "20 static file updates plus canonical redirects; guides/trust/privacy/navigation improved",
+    "externalAppLinks": "Updated online guide/trust pages appear when opened",
+    "bundledApp": "Pinned Web source updated; study home/contact/sources/Web policy + app guide entry and separate app policy links",
+    "futureStages": "Classify online-only vs bundled/in-app changes; bundled changes require a new internally tested build; Alpha requires separate approval",
+    "androidDeviceAcceptance": "Pending user update to internal 1.2.2 (8); no Alpha release"
+  },
+  "limitations": [
+    "app-privacy is excluded from editorial/canonical HTML changes by instruction",
+    "HTTP/www localStorage does not automatically migrate across origins; existing HTTPS localStorage remains unchanged",
+    "Live browser validation used CI with TLS verification; local Chromium proxy CA was not trusted, and verification was not bypassed"
+  ]
+}
