@@ -12,3 +12,10 @@ for (const marker of ['https://xs968799.xsrv.jp/pass-review', 'com.gyoseishoship
 }
 if (script.includes('xs366651')) throw Error('Unexpected server');
 console.log('Normal web payload: both feature flags false; billing, reviewer and related link preserved.');
+
+for(const marker of ['readingGuides','examGuide','subjectGuides','sourcePolicy','app-privacy/shihoshoshi.html#data-deletion']) {
+  if(!script.includes(marker))throw Error('Missing app guide/privacy navigation: '+marker);
+}
+const study = fs.readFileSync(new URL('dist/shihoshoshi/study/index.html', root), 'utf8');
+if(!study.includes('site-nav') || !study.includes('app-icons/') || study.includes('google-adsense-account'))throw Error('Expected revised study home without advertisement setup');
+console.log('App guide links, separate privacy policies and updated bundled home verified.');

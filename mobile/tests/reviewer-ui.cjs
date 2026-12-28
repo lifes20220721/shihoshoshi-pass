@@ -23,12 +23,21 @@ const {Readable}=require('stream');const root=path.resolve(__dirname,'..');
   const learning='{"answers":[],"wrong":[],"preserved":"keep"}',map=new Map([['shihoshoshi-pass-v03',learning],['reviewerActive','true']]);
   const storage={getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k),key:i=>[...map.keys()][i],get length(){return map.size}};
   const document={getElementById:id=>ids[id],createElement:tag=>new El(tag),querySelectorAll:()=>[],addEventListener(){},documentElement:{}};
-  const sandbox={document,localStorage:storage,crypto:webcrypto,URL,TextEncoder,TextDecoder,atob,btoa,fetch:request,AbortSignal,console,navigator:{userAgent:'Test'},location:{origin:'https://localhost'},setInterval:(fn,ms)=>timers.push({fn,ms}),setTimeout:()=>0,clearTimeout(){},confirm:()=>true,Blob};sandbox.window=sandbox;sandbox.addEventListener=()=>{};sandbox.scrollTo=()=>{};
+  const opened=[];
+  const sandbox={document,localStorage:storage,crypto:webcrypto,URL,TextEncoder,TextDecoder,atob,btoa,fetch:request,AbortSignal,console,navigator:{userAgent:'Test'},location:{origin:'https://localhost'},setInterval:(fn,ms)=>timers.push({fn,ms}),setTimeout:()=>0,clearTimeout(){},confirm:()=>true,Blob};sandbox.window=sandbox;sandbox.open=href=>opened.push(href);sandbox.addEventListener=()=>{};sandbox.scrollTo=()=>{};
   vm.runInNewContext(fs.readFileSync(path.join(root,'dist/shihoshoshi/app.js'),'utf8'),sandbox);
   const click=async id=>{assert(ids[id],id+' exists');await ids[id].onclick()};
   await click('full');assert.equal(ids.studyFrame.children.length,0,'local paid flag is ignored');
   await click('homeButton');
   assert(ids.main.innerHTML.includes('id="settings">学習通知・バックアップ</button>'),'unchanged home entry');
+  for(const id of ['readingGuides','examGuide','studyGuide','subjectGuides','operatorInfo','sourcePolicy'])assert(ids[id],id+' Web guide entry');
+  assert(ids.main.innerHTML.indexOf('id="settings"')<ids.main.innerHTML.indexOf('id="readingGuides"'),'existing settings card stays before new guide card');
+  for(const [id,path] of Object.entries({readingGuides:'guides.html',examGuide:'exam.html',studyGuide:'study-method.html',subjectGuides:'guides.html#subjects',operatorInfo:'contact.html',sourcePolicy:'sources.html'})) {
+    await click(id);assert.equal(opened.at(-1),'https://shihoshoshipass.com/'+path,'public guide resolves against site root');
+  }
+  await click('privacy');assert(ids.main.innerHTML.includes('Web版とアプリ版の方針'));assert(ids.main.innerHTML.includes('app-privacy/shihoshoshi.html#data-deletion'));
+  await click('homeButton');
+
   await click('settings');
   const settingsHtml=ids.main.innerHTML;
   assert(settingsHtml.includes('<h3>審査用アクセス / Reviewer access</h3>'),'unchanged heading');
@@ -44,6 +53,6 @@ const {Readable}=require('stream');const root=path.resolve(__dirname,'..');
   await timers.find(t=>t.ms===60000).fn();assert.equal(ids.studyArea.hidden,true);assert.equal(ids.studyFrame.children.length,0);
   assert(ids.reviewLogin,'revoked access returns to the sign-in form');assert(!ids.reviewStudy,'revoked access removes the full-study button');assert(!ids.main.innerHTML.includes('Reviewer access verified'),'revoked access removes the verified message');
   assert.equal(map.get('shihoshoshi-pass-v03'),learning);assert(![...map.values()].some(v=>v.includes(password)||v.includes('eyJhbGci')));
-  console.log('Built application + real authentication handler: invalid login, login, premium gate, logout, revocation, local tampering and history preservation PASS');
+  console.log('Built application + real authentication handler (guide/privacy navigation verified): invalid login, login, premium gate, logout, revocation, local tampering and history preservation PASS');
  }finally{if(previous)fs.writeFileSync(settings,previous);else fs.rmSync(settings,{force:true});await import('../scripts/build.mjs?run='+Date.now()+Math.random());}
 })().catch(error=>{console.error(error);process.exitCode=1});

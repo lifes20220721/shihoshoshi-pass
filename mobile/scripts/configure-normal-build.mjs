@@ -4,8 +4,8 @@ import {validateReviewConfig} from '../src/reviewer-access.mjs';
 const root = new URL('../', import.meta.url);
 const release = JSON.parse(fs.readFileSync(new URL('normal-release.json', root)));
 const config = JSON.parse(fs.readFileSync(new URL('review-access.public.json', root)));
-if (release.package !== 'com.shihoshoshipass.app' || release.versionCode !== 7 ||
-    release.versionName !== '1.2.1' || release.referralTrialEnabled !== false ||
+if (release.package !== 'com.shihoshoshipass.app' || release.versionCode !== 8 ||
+    release.versionName !== '1.2.2' || release.referralTrialEnabled !== false ||
     release.connectionTestEnabled !== false) throw Error('Unexpected approved normal release');
 const review = config.shihoshoshi?.reviewAccess;
 if (!validateReviewConfig(review) || review.endpoint !== 'https://xs968799.xsrv.jp/pass-review' ||

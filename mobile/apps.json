@@ -4,7 +4,7 @@
     "bundleId": "com.shihoshoshipass.app",
     "website": "https://shihoshoshipass.com/",
     "repository": "lifes20220721/shihoshoshi-pass",
-    "sourceCommit": "9edfb5305aa71fafcd41b1449030bd4df8c88aed",
+    "sourceCommit": "84adc6c9311e789b3867bfeebd8b31fc07aaa204",
     "entitlement": "shihoshoshi_premium",
     "offering": "shihoshoshi_subscription",
     "storagePrefix": "shihoshoshi-pass",

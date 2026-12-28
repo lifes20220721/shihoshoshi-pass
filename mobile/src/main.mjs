@@ -34,14 +34,25 @@ function action(id, callback) { const element=$(id); if(element) element.onclick
 function saveDemo() { try { localStorage.setItem(demoKey,JSON.stringify(demo)); } catch { toast('学習記録を保存できませんでした。端末の空き容量を確認してください。'); } }
 function page(name, content) { route=name; $('main').innerHTML=content; window.scrollTo(0,0); }
 function footer() { return '<footer><button class="link" id="privacy">プライバシー</button><button class="link" id="terms">利用規約</button><button class="link" id="support">お問い合わせ</button></footer>'; }
-function legalActions() { action('privacy',()=>legal('privacy')); action('terms',()=>legal('terms')); action('support',()=>legal('support')); }
+function legalActions() {
+  action('privacy',()=>legal('privacy')); action('terms',()=>legal('terms')); action('support',()=>legal('support'));
+  if(config.id==='shihoshoshi') {
+    for(const [id,path] of Object.entries({readingGuides:'guides.html',examGuide:'exam.html',studyGuide:'study-method.html',subjectGuides:'guides.html#subjects',operatorInfo:'contact.html',sourcePolicy:'sources.html'})) {
+      action(id,()=>openExternal(new URL(path,config.website).href));
+    }
+  }
+}
 function billingChanged() {
   if (!$('studyArea').hidden && !fullAccess()) { closeStudy(true); toast('利用権限を確認できませんでした。購読状況または審査用アクセスをご確認ください。'); }
   if(route==='plans') plans(); else if(route==='home') home();
   else if(route==='reviewer'&&!reviewer.active&&!$('reviewLogin')) reviewerPage();
 }
+function readingCard() {
+  if(config.id!=='shihoshoshi')return '';
+  return '<section class="card" aria-labelledby="readingGuidesHeading"><h3 id="readingGuidesHeading">試験の全体像と学び方を読む</h3><p>アプリは端末に収録した教材で解答・復習・学習記録を行う画面です。Webの学習ガイドでは、試験の制度や科目ごとの学び方を文章で確認できます。リンク先の閲覧には通信が必要です。</p><div class="grid"><button id="readingGuides">学習ガイド一覧</button><button id="examGuide">試験概要</button><button id="studyGuide">勉強法</button><button id="subjectGuides">科目別の記事</button><button id="operatorInfo">運営者について</button><button id="sourcePolicy">出典・編集方針</button></div></section>';
+}
 function home() {
-  page('home',`<section class="card hero"><div class="eyebrow">毎日の積み重ねが、合格への一歩</div><h2>今日も、一問から。</h2><p>${esc(config.name)}を無料で体験できます。各科目の○×問題を繰り返し学習でき、途中位置を自動で保存します。</p><div class="actions"><button class="primary" id="demo">無料の問題を学ぶ</button><button id="full">${fullAccess()?'全機能で学習を再開':'全機能・購読プランを見る'}</button></div>${billing.active?'<p><span class="badge">購読中</span></p>':''}</section><section class="card"><h3>アプリで続ける学習</h3><p class="muted">教材を端末に収録。通信がない場所でも学習できます。条文の原文など外部資料には通信が必要です。</p><div class="grid"><button id="settings">学習通知・バックアップ</button><button id="purchases">購読・購入の復元</button></div></section>${footer()}`);
+  page('home',`<section class="card hero"><div class="eyebrow">毎日の積み重ねが、合格への一歩</div><h2>今日も、一問から。</h2><p>${esc(config.name)}を無料で体験できます。各科目の○×問題を繰り返し学習でき、途中位置を自動で保存します。</p><div class="actions"><button class="primary" id="demo">無料の問題を学ぶ</button><button id="full">${fullAccess()?'全機能で学習を再開':'全機能・購読プランを見る'}</button></div>${billing.active?'<p><span class="badge">購読中</span></p>':''}</section><section class="card"><h3>アプリで続ける学習</h3><p class="muted">教材を端末に収録。通信がない場所でも学習できます。条文の原文など外部資料には通信が必要です。</p><div class="grid"><button id="settings">学習通知・バックアップ</button><button id="purchases">購読・購入の復元</button></div></section>${readingCard()}${footer()}`);
   if (Capacitor.getPlatform()==='android') {
     const related = config.id === 'shihoshoshi' ? {name:'行政書士PASS',id:'com.gyoseishoshipass.app'} : {name:'司法書士PASS',id:'com.shihoshoshipass.app'};
     $('main').querySelector('footer').insertAdjacentHTML('beforebegin', `<section class="card"><h3>もう一つの資格アプリ</h3><p>${esc(related.name)}をGoogle Playで確認できます。</p><button id="relatedApp">${esc(related.name)}をGoogle Playで見る</button></section>`);
@@ -139,7 +150,10 @@ function legal(kind) {
     terms:`<h2>利用規約</h2><p>本アプリは試験学習を支援する教材です。合格や特定年度の出題を保証するものではありません。解説は学習用で、個別案件への法律相談ではありません。受験年度の公式情報・法令をご確認ください。</p><p>無料範囲は各科目の体験問題です。月額・年額の購読期間中は本アプリの全学習機能を利用できます。価格・課金期間は購入画面に表示します。購読の変更・解約・返金は購入したストアの手続き・規定に従います。</p><p>購入復元には同じストアアカウントをご利用ください。OS間や別の資格アプリとの購入共有は提供していません。購読を終了しても学習履歴は端末に残ります。</p><p>著作権は原著作者・出典の権利者に帰属します。出典情報は学習画面から確認できます。iOSではAppleの標準使用許諾契約も適用されます。</p><p><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple標準使用許諾契約</a></p>`,
     support:'<h2>運営・お問い合わせ</h2><p>運営：lifes20220721</p><p>問題の誤り、不具合、購読については下記メールへご連絡ください。</p>'
   };
-  page('legal',`<article class="card legal">${text[kind]}${kind==='privacy'&&reviewer.enabled?'<h3>審査用アカウント</h3><p>審査用ログインでは、運営者の認証サーバーへユーザー名とパスワードを暗号化通信で送信します。サーバーはパスワードのハッシュ、アカウントの有効期間と権限を管理し、短時間有効な利用権限を発行します。接続元IPに基づく一時的な試行回数制限を行います。学習記録は送信しません。アプリのセッションはメモリだけに保持し、ログアウトまたはアプリ終了時に消去します。審査用アカウントは運営者が停止・削除できます。</p>':''}<p>お問い合わせ：${esc(config.supportEmail)}</p><p class="muted">最終更新日：2026年11月11日</p></article>`);
+  const sitePolicy = config.id==='shihoshoshi' ? (kind==='privacy'
+    ? '<h3>Web版とアプリ版の方針</h3><p>このアプリに広告SDKはありません。ブラウザで開く学習ガイド等はWebサイトの方針が適用され、Web版で広告を掲載する場合のCookie等の説明はアプリ内の購入・認証処理とは別です。</p><p><a href="https://shihoshoshipass.com/app-privacy/shihoshoshi.html">アプリ用プライバシーポリシー</a> · <a href="https://shihoshoshipass.com/app-privacy/shihoshoshi.html#data-deletion">アプリのデータ削除リクエスト</a> · <a href="https://shihoshoshipass.com/privacy.html">Web版プライバシーポリシー</a></p>'
+    : kind==='support' ? '<h3>運営者について</h3><p>運営者は司法書士資格を持たず、自身も本アプリで資格取得を目指す学習者です。同じ試験を目指す方の学習支援を目的に運営しています。公式機関との関係や、有資格者による監修はありません。</p><p>誤りの報告はページURL・問題ID・該当箇所・確認できる公式資料を添えてお問い合わせください。確認後に訂正する方針です。</p><p><a href="https://shihoshoshipass.com/contact.html">運営・お問い合わせ</a> · <a href="https://shihoshoshipass.com/sources.html">出典・編集方針と確認の限界</a></p>' : '') : '';
+  page('legal',`<article class="card legal">${text[kind]}${sitePolicy}${kind==='privacy'&&reviewer.enabled?'<h3>審査用アカウント</h3><p>審査用ログインでは、運営者の認証サーバーへユーザー名とパスワードを暗号化通信で送信します。サーバーはパスワードのハッシュ、アカウントの有効期間と権限を管理し、短時間有効な利用権限を発行します。接続元IPに基づく一時的な試行回数制限を行います。学習記録は送信しません。アプリのセッションはメモリだけに保持し、ログアウトまたはアプリ終了時に消去します。審査用アカウントは運営者が停止・削除できます。</p>':''}<p>お問い合わせ：${esc(config.supportEmail)}</p><p class="muted">最終更新日：${config.id==='shihoshoshi'?'2026年12月28日':'2026年11月11日'}</p></article>`);
   $('main').querySelectorAll('a[href]').forEach(a=>a.onclick=e=>{e.preventDefault();openExternal(a.href).catch(err=>toast(err.message))});
 }
 $('backupFile').onchange=async()=>{try{const file=$('backupFile').files[0];if(!file)return;const values=validateBackup(await file.text(),config);if(!confirm('バックアップに含まれる学習記録で上書きしますか？'))return;closeStudy(true);restoreBackup(localStorage,values);demo=JSON.parse(localStorage.getItem(demoKey)||'{"positions":{},"answers":{}}');demo.positions||={};demo.answers||={};toast('学習記録を復元しました。');}catch(e){toast(e.message||'バックアップを読み込めませんでした。')}finally{$('backupFile').value='';}};
