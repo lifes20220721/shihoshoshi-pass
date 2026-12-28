@@ -6,6 +6,7 @@ const http = require('node:http');
 const {chromium} = require('playwright');
 const root = path.resolve(__dirname,'..');
 const readings = require('../scripts/reading-pages.json');
+const qualityPages=['index.html',...readings,'contact.html','sources.html','privacy.html'];
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png'};
 const server = http.createServer((req,res)=>{
   const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/+/, '')||'index.html';
@@ -36,11 +37,11 @@ const server = http.createServer((req,res)=>{
     await page.locator('.guide-related a[href="./"]').click();
     await page.waitForFunction(()=>typeof renderStats==='function');
     assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage))),saved,'reading navigation preserves all study data');
-    for(const width of [360,1280]) {
+    for(const width of [360,390,1280]) {
       await page.setViewportSize({width,height:900});
-      for(const file of readings) {
+      for(const file of qualityPages) {
         assert.equal((await page.goto(base+file)).status(),200);
-        assert.equal(await page.locator('main h1').count(),1);
+        assert.equal(await page.locator('h1').count(),1);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${file} has no overflow at ${width}px`);
       }
     }

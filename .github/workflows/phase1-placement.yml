@@ -1,0 +1,52 @@
+name: Place approved site quality phase 1
+on:
+  push:
+    branches: [codex/store-apps-preparation]
+    paths: ['scripts/phase1-placement-request.json', 'scripts/place-phase1.py', 'scripts/phase1-baseline.json', 'scripts/canonical-redirects.htaccess', 'tests/test_phase1_placement.py', '.github/workflows/phase1-placement.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: judicial-xs968799-reading-placement
+  cancel-in-progress: false
+jobs:
+  place:
+    if: github.repository == 'lifes20220721/shihoshoshi-pass' && github.ref == 'refs/heads/codex/store-apps-preparation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_*placement.py' -v
+      - name: Inspect or place exact approved phase-1 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          XSERVER_XS968799_FTP_PASSWORD: ${{ secrets.XSERVER_XS968799_FTP_PASSWORD }}
+        run: python scripts/place-phase1.py --request scripts/phase1-placement-request.json --output phase1-placement-result.json
+      - id: request
+        run: |
+          python - <<'PY'
+          import json,os
+          r=json.load(open('scripts/phase1-placement-request.json'))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as o:o.write('deployed='+str(r.get('enabled') is True and r.get('mode')=='place-phase1').lower()+'\n')
+          PY
+      - name: Verify all 95 files over HTTPS
+        if: steps.request.outputs.deployed == 'true'
+        run: python scripts/verify-xserver-release.py phase1-candidate/manifest.json --output phase1-https.json
+      - name: Verify URLs, metadata, navigation and health
+        if: steps.request.outputs.deployed == 'true'
+        run: python scripts/verify-phase1-live.py --output phase1-live.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: judicial-phase1-placement-${{ github.run_id }}
+          path: |
+            phase1-placement-result.json
+            phase1-https.json
+            phase1-live.json
+            phase1-candidate/manifest.json
+          if-no-files-found: ignore

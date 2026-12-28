@@ -1,0 +1,481 @@
+{
+  "sourceCommit": "0077cfb31bc49861e8bdc0d989563fc8c43bb103",
+  "domain": "shihoshoshipass.com",
+  "files": [
+    {
+      "path": "about.html",
+      "bytes": 7368,
+      "sha256": "e6b2be747aa9d2a756ec9f71b0783037238981af88126a5d37b0e6f101af3b9e"
+    },
+    {
+      "path": "app-icons/app-icon.svg",
+      "bytes": 587,
+      "sha256": "aa311fae9f0c10e57443c10468792fc73a8208a3f520cecfb42d5a87f5b1c56a"
+    },
+    {
+      "path": "app-icons/apple-touch-icon.png",
+      "bytes": 6603,
+      "sha256": "024784e3fd47710310b639e17ee9b15a1b47ada049fc166fd9c9af8b5cec1793"
+    },
+    {
+      "path": "app-icons/icon-192.png",
+      "bytes": 7040,
+      "sha256": "cfa509deb92d057fa73570438c85d5b5596b399196e17a5e0a1277eaa7911d09"
+    },
+    {
+      "path": "app-icons/icon-512.png",
+      "bytes": 21659,
+      "sha256": "3f5bdd5f5cfe25ce027913e020ff0bce2ffc4fc05b99bd7ca5866cd51bfa2716"
+    },
+    {
+      "path": "app-icons/maskable-512.png",
+      "bytes": 21659,
+      "sha256": "3f5bdd5f5cfe25ce027913e020ff0bce2ffc4fc05b99bd7ca5866cd51bfa2716"
+    },
+    {
+      "path": "app-privacy/gyoseishoshi.html",
+      "bytes": 5887,
+      "sha256": "ff33f375afc8dc155b0e17227f9b2f930cffdfb7ec20a3ee99658dfcf0e1580b"
+    },
+    {
+      "path": "app-privacy/shihoshoshi.html",
+      "bytes": 10394,
+      "sha256": "058e4d86aeb38d109d60600f9012695110e95d119b6a7594e3c6e609947c7dc7"
+    },
+    {
+      "path": "app-privacy/styles.css",
+      "bytes": 504,
+      "sha256": "3b516a62ce51a600ba78fc62fdf18eef3008565a6a92e684683a1eefea3c9be3"
+    },
+    {
+      "path": "app.js",
+      "bytes": 13649,
+      "sha256": "7aeba84b282a5c8762d8ae9549d6cd6185be8763d79227e5f618c9d228e1ba35"
+    },
+    {
+      "path": "case-law-notes-v1.7.json",
+      "bytes": 59038,
+      "sha256": "5a79cad2a0cddb65dfb83904ffcc41a71b281daff6033792b4d9766f1f663e2c"
+    },
+    {
+      "path": "case-source-verification-v1.7.json",
+      "bytes": 7035,
+      "sha256": "2c0b53939cdb55fb7b3ebb49a336f4a74dbcadc213902b3bb4e912c848c83a63"
+    },
+    {
+      "path": "civil-law.html",
+      "bytes": 7371,
+      "sha256": "7a357dc9db7d35178227a08b1b80ce99a4c5afc53c5feba7c532139965c0b6fa"
+    },
+    {
+      "path": "civil-procedure.html",
+      "bytes": 7677,
+      "sha256": "6dc4ead349766f2a27c61933a6b37a5b769627ef8518c735068aa537be48933f"
+    },
+    {
+      "path": "company-commercial-registration.html",
+      "bytes": 7755,
+      "sha256": "5acda73ebd2308cb21dafea3e1f394b6f16457dea59797c8cc5f50900ef3c4e8"
+    },
+    {
+      "path": "constitution.html",
+      "bytes": 7405,
+      "sha256": "888a2524deadae085ebe624f38d2fdf406d1cb5d95ce1dc67d2f1e16216af742"
+    },
+    {
+      "path": "contact.html",
+      "bytes": 2745,
+      "sha256": "38a5a118ff670e216737a92a8baf9cfca1feebabfbc64ba618b60fa4d4daa184"
+    },
+    {
+      "path": "criminal-law.html",
+      "bytes": 7675,
+      "sha256": "6f8445baf176fca0b751d5ac1e4577e978b554f2473d9253d1ac6bac8722f50a"
+    },
+    {
+      "path": "data.js",
+      "bytes": 49699,
+      "sha256": "5364d589c43f89eec0d989ec75dddcdad5f1af5c2a5104c410e2a903026d5698"
+    },
+    {
+      "path": "data/base.js",
+      "bytes": 54661,
+      "sha256": "6932faa0f00981d67ae91e68928c4e3d393e622b3fed198320f8c9abb1706837"
+    },
+    {
+      "path": "data/cases.js",
+      "bytes": 49353,
+      "sha256": "e8432b003d77769c51bf9d1665635fa93258cc9a1e4f8912c10ac562aae3c5ec"
+    },
+    {
+      "path": "data/init.js",
+      "bytes": 121,
+      "sha256": "2bdf270fb90267a1bc702565c26bfa0d5d4cdb68e7e3a0708c216949f0d593b3"
+    },
+    {
+      "path": "data/lesson-notes.js",
+      "bytes": 9411,
+      "sha256": "5ed47b8271d4457f1300a4e9da5981639ec6939cf3c3786ba38fe7079bd2621a"
+    },
+    {
+      "path": "data/lessons.js",
+      "bytes": 110452,
+      "sha256": "51a07415726719d24b76356d28839f3c336a2218cb5c934fab68e524bfd95954"
+    },
+    {
+      "path": "data/past-exams.js",
+      "bytes": 1826390,
+      "sha256": "454fde50c85a6fa8fb35c44bb953cdb7e405f791155a6e8a2fcb2ddde6f167bb"
+    },
+    {
+      "path": "data/questions/civil.js",
+      "bytes": 618519,
+      "sha256": "404cf7e69fca125c507fe083739a30677dc55e75cbfe3b2a572c55dc6fb4cda8"
+    },
+    {
+      "path": "data/questions/civilprocedure.js",
+      "bytes": 147232,
+      "sha256": "8960f2a74a2b300999487db298e636051909834713fc7328c5258a420e7c34bc"
+    },
+    {
+      "path": "data/questions/commercialreg.js",
+      "bytes": 296056,
+      "sha256": "3524a466987f2e916a92c698094c77ec0730ee0cbe7076f5c56cd8ec51a258ae"
+    },
+    {
+      "path": "data/questions/company.js",
+      "bytes": 254904,
+      "sha256": "9e1a0ddb24e5d01986449c7baa8528a7007341bd711d04c8d9c4d1b04440e700"
+    },
+    {
+      "path": "data/questions/constitution.js",
+      "bytes": 94610,
+      "sha256": "93694e0df1cb4a4d461bf86f7e8633c63d0ed8eb2fdb9712165a28c778543847"
+    },
+    {
+      "path": "data/questions/criminal.js",
+      "bytes": 93229,
+      "sha256": "9feff57e15dc266a9a381ff3d471517f06d885610e9b65c56fbbf6b89cdb4b44"
+    },
+    {
+      "path": "data/questions/deposit.js",
+      "bytes": 89043,
+      "sha256": "5ee07b013b64d9907bbc6cfa393d975756f15833fc7066e4eba44a9a1591bcf8"
+    },
+    {
+      "path": "data/questions/execution.js",
+      "bytes": 29637,
+      "sha256": "c06008d991c7f739c6642010f86604d6439ed3ec5d402fef9bb84c480f53514f"
+    },
+    {
+      "path": "data/questions/preservation.js",
+      "bytes": 27973,
+      "sha256": "7db7fcffabfea30977ca0f2fc948933b0795a111c21403419c0cab2613340589"
+    },
+    {
+      "path": "data/questions/realestate.js",
+      "bytes": 617803,
+      "sha256": "12dd5e83cf2894004e2639d1861b319ce23756351e9e0c6fdbf504169c4b2f5f"
+    },
+    {
+      "path": "data/questions/scrivener.js",
+      "bytes": 29561,
+      "sha256": "f3a5f6b3099b6503e77ddd159c542a273669b665d7e0ce535a7a41434628c37c"
+    },
+    {
+      "path": "data/reinforcement.js",
+      "bytes": 14320,
+      "sha256": "910f6702e44ff46d433fe81b278197b79b9836525cb1631a26f9adb3b836d0ad"
+    },
+    {
+      "path": "data/subjects.js",
+      "bytes": 12486,
+      "sha256": "a92f522df13f9e19515fc02673d06548afd6aadb4c633b53357f62820f9d85a6"
+    },
+    {
+      "path": "deposit-scrivener.html",
+      "bytes": 7299,
+      "sha256": "93413495bd5fe3e006e5cc049e50fd718fb4a576b435d44966cc04c75ebdc4ae"
+    },
+    {
+      "path": "design-v1.9.css",
+      "bytes": 4865,
+      "sha256": "1b137065082abd0c77232370547482028691affd558a8bbd8ead9c50dd6cfe58"
+    },
+    {
+      "path": "exam.html",
+      "bytes": 9881,
+      "sha256": "1916410d9f6ea60abced520cb3c6acbb873158bc081fdcaf2a5a54c9f04f1f99"
+    },
+    {
+      "path": "execution-preservation.html",
+      "bytes": 7507,
+      "sha256": "f141c7a947038180fdda85c51235002502aa778825949751187e77a52b993aa6"
+    },
+    {
+      "path": "guides.css",
+      "bytes": 4024,
+      "sha256": "6d472962e8421709e3b8765d23e57f587f4da66fb6c639f634f2eb4074241b14"
+    },
+    {
+      "path": "guides.html",
+      "bytes": 8607,
+      "sha256": "d46f0850a970af8ef590f2209b5ca2467814109e8916450e375568402ad4b48d"
+    },
+    {
+      "path": "how-to-use.html",
+      "bytes": 7727,
+      "sha256": "3d42a70c0e15887bf9b8e0da5110a401045766b944a6c21db1696f2ee0934565"
+    },
+    {
+      "path": "index.html",
+      "bytes": 14749,
+      "sha256": "97105c395ab78b661373d4967c0c759d1df10de0905954a3641dff95df655267"
+    },
+    {
+      "path": "install.html",
+      "bytes": 8378,
+      "sha256": "30a439e428321d07500affd76b15e75323ec2e01fb1b676f0c50837dbccf46af"
+    },
+    {
+      "path": "js/amendments.js",
+      "bytes": 2121,
+      "sha256": "fb694bd8d655c24ead136668b10da4141e2350c85e7c56f041f30101a3cdbbd6"
+    },
+    {
+      "path": "js/article-links.js",
+      "bytes": 7812,
+      "sha256": "27ea3d27008bcc69fc6afd34a81e8d143929912682514ca72c0c8a2b5bb3d180"
+    },
+    {
+      "path": "js/casebook.js",
+      "bytes": 9203,
+      "sha256": "230593e23fbad097a66fb6a7d9c6d24a017819a57affdbb808f71b48ca6e1d75"
+    },
+    {
+      "path": "js/learning.js",
+      "bytes": 10545,
+      "sha256": "08a37dde376101155eac2e4a4568fed8206c7b18dad141cc9f028e8c6cb14330"
+    },
+    {
+      "path": "js/library.js",
+      "bytes": 5078,
+      "sha256": "b53749b208135a2b6bb5096fc94a2c5b81175c1908e2d71c1750a8b3cefc35dd"
+    },
+    {
+      "path": "js/past-exams.js",
+      "bytes": 6082,
+      "sha256": "a387a9587583516546263e4166372e09f4fa94994cfd6c848db7e8a6f8dfced5"
+    },
+    {
+      "path": "js/pwa.js",
+      "bytes": 2708,
+      "sha256": "466a11565627b7f96663e2fa6ad5172993cd0157d8394f9f3535f6ec7b037474"
+    },
+    {
+      "path": "js/question-quality.js",
+      "bytes": 2453,
+      "sha256": "1b3901c38562941d134d705edcf1a7bc9f371dc9e0aaf860afab1d3dba016506"
+    },
+    {
+      "path": "js/resume.js",
+      "bytes": 29249,
+      "sha256": "fcff8a8c68bb47a2eda67e44eaf07634fe282d6c36867cc6d6b8ab9f73d73d3c"
+    },
+    {
+      "path": "js/storage.js",
+      "bytes": 477,
+      "sha256": "38b9675ce6e2365b1226a567a3a094f4f5a08f979aae0de239814d4679f9f045"
+    },
+    {
+      "path": "js/study-tools.js",
+      "bytes": 11796,
+      "sha256": "2618bfa8393697e9837466fd9439d3b7ab6891d11c8594d895107957bab122ef"
+    },
+    {
+      "path": "js/subjects.js",
+      "bytes": 11350,
+      "sha256": "c315d1c132843bfa4cc6c21a13bfb56154026e97f38325ecabb9985ec74f5efa"
+    },
+    {
+      "path": "law-amendment-catalog.json",
+      "bytes": 7959,
+      "sha256": "9c8e5e5a00f1278bb4d6532f9d90b399d812afe5ca8dbc846c0cb2dcab842156"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 778,
+      "sha256": "5a1d7a8852f7f4312632d48b26f5d3ed47f497a8c8d87d8e218642d4ce05b21a"
+    },
+    {
+      "path": "past-exam-essay-explanations.json",
+      "bytes": 426561,
+      "sha256": "0aad036e5d878ac863bf341d56ffb20deec0e2cc10309db61076c8786e2afc98"
+    },
+    {
+      "path": "past-exam-explanation-ledger.json",
+      "bytes": 1573471,
+      "sha256": "d325b42e1f297ddd5d1954660538fc9f4c853e44533f09dc68e51205d21252fc"
+    },
+    {
+      "path": "past-exams/r400.pdf",
+      "bytes": 15338,
+      "sha256": "6caf58ed85cbde876ea5c9ade7dd7266e4dab029043f50538d0b1077f322e94a"
+    },
+    {
+      "path": "past-exams/r401.pdf",
+      "bytes": 396289,
+      "sha256": "6fcdbc320d84eb6a881d1fc87cf862a8253788b0ccceb35ed29527dace35799f"
+    },
+    {
+      "path": "past-exams/r402.pdf",
+      "bytes": 527539,
+      "sha256": "fa4075748db4f4dd132c178681b9c8d02d36c7419a33e8c35013d4dc46f589ec"
+    },
+    {
+      "path": "past-exams/r500.pdf",
+      "bytes": 15401,
+      "sha256": "29748524481c3c32d36fbfeb09bb25f91bd78506ea65b11bdfb5dca2dbcc3845"
+    },
+    {
+      "path": "past-exams/r501.pdf",
+      "bytes": 1210962,
+      "sha256": "5689266430975736db99ef74fbb6a32a924b449811d855c28c5c22c57b62419f"
+    },
+    {
+      "path": "past-exams/r502.pdf",
+      "bytes": 1857385,
+      "sha256": "1b5220a7f69939d6f6d3a4eed57b4842c74227442ba2cbc1232983f62db7ade1"
+    },
+    {
+      "path": "past-exams/r600.pdf",
+      "bytes": 15114,
+      "sha256": "f188ea6c5bb3bf837114a1064d9f34e3804e96ee1539ed3088618bd29fab5951"
+    },
+    {
+      "path": "past-exams/r601.pdf",
+      "bytes": 1232124,
+      "sha256": "3bf7c65b0bbcf83e514439fbb7b3a87959ee7acba0602e605fc5a1249d80621c"
+    },
+    {
+      "path": "past-exams/r602.pdf",
+      "bytes": 2094834,
+      "sha256": "42da7d490b2e78fd223573514d7d218a61f9f10f029881ac40c2021805ae0524"
+    },
+    {
+      "path": "past-exams/r700.pdf",
+      "bytes": 72631,
+      "sha256": "9629c953f32f25c588a7d0d518c9191e9e808ef322bcffefde04d31ae84d534e"
+    },
+    {
+      "path": "past-exams/r701.pdf",
+      "bytes": 914004,
+      "sha256": "333d5110473a2d88685cedf745e597a6be98110379fe2a18e0938f6ca4c31086"
+    },
+    {
+      "path": "past-exams/r702.pdf",
+      "bytes": 1310393,
+      "sha256": "b7d2c286ec6f13ed6232a40f2fcb32476ce511ae90c000bd2d365f89496498ac"
+    },
+    {
+      "path": "past-exams/r800.pdf",
+      "bytes": 66883,
+      "sha256": "29f61093dea859a2e5450cbda6cc6bbe3a39f0e3a707bc5b619d5643a7061689"
+    },
+    {
+      "path": "past-exams/r801.pdf",
+      "bytes": 1315608,
+      "sha256": "82ed601ba6f3a5157b9381d7018068aa1adced1ad00a544235ed7398531c1dcc"
+    },
+    {
+      "path": "past-exams/r802.pdf",
+      "bytes": 2123882,
+      "sha256": "aff963e9ab72b4ad5118b9ea476985b1c9eeb98641be5dd046c65a8db50ebef4"
+    },
+    {
+      "path": "privacy.html",
+      "bytes": 3034,
+      "sha256": "2caffe9be2134864adf39be649cf2d1fd097553324929c54601837dcec07ab2d"
+    },
+    {
+      "path": "question-expansion-v1.6.json",
+      "bytes": 2297104,
+      "sha256": "1a3634e8e241ba959fa203b2b76a21ce1f97a041639e002480336e21ae809b97"
+    },
+    {
+      "path": "question-reinforcement-v1.9.1.json",
+      "bytes": 15992,
+      "sha256": "e47588facf0e465ba6f63ff909d1439332619b0832d69b65a43f10b34b6e5853"
+    },
+    {
+      "path": "real-estate-registration.html",
+      "bytes": 7375,
+      "sha256": "1085d71b804916a265e4ddd229c0ed8b4b1d41d16b279f54f3df11b46a5fcef6"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 72,
+      "sha256": "0e898aa591b01384973479696b71027babc98626bf2c89bc67df29138a4f1448"
+    },
+    {
+      "path": "service-worker.js",
+      "bytes": 3807,
+      "sha256": "9f055966d076bc575b5db20602b529c7bcaa98de58b7dd0beca3c4222cd85429"
+    },
+    {
+      "path": "sitemap.xml",
+      "bytes": 1356,
+      "sha256": "17a29b3c5d687b8ed8db2a3df245eba06eec54670b0be011b5d5dcd5602a3122"
+    },
+    {
+      "path": "sources.html",
+      "bytes": 3820,
+      "sha256": "45d5ea70dc5682c323839027ccf2c960cf8c97680b8c379e3563442fea1d23e6"
+    },
+    {
+      "path": "study-content-v1.6.json",
+      "bytes": 129163,
+      "sha256": "d481a812000dc49b9afeb221c1157e5883c76ae1449c4a6476e185e0cfaa3d9c"
+    },
+    {
+      "path": "study-method.html",
+      "bytes": 8734,
+      "sha256": "6547439a8f8a9953746aefd62b1dc690dac845d2643fa157f288e0ef3521c8ef"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 13111,
+      "sha256": "b42214165584cbc5a67c9d4bf7eba97ff31f4934e4490ba9c11cb1f8f2488fd7"
+    },
+    {
+      "path": "verification-v1.6.json",
+      "bytes": 2311,
+      "sha256": "a55b6f9163e636888bdefbd0025feb554bb75c541d4a79302997b7619a79f688"
+    },
+    {
+      "path": "verification-v1.7.json",
+      "bytes": 1118,
+      "sha256": "ec9ea4e5464cb174cc60035b3e973b3f45f73ceac99560abfa03e5c14f0570a2"
+    },
+    {
+      "path": "verification-v1.8.1.json",
+      "bytes": 1235,
+      "sha256": "253a16b3844541187bce33664960f1b950f9aff5af1d2460d29b66626de9a2fd"
+    },
+    {
+      "path": "verification-v1.8.2.json",
+      "bytes": 1489,
+      "sha256": "bd2a135556b8f5bda45aa3369e3bd8baaf64ddb92c26e3e792997c460089a4b0"
+    },
+    {
+      "path": "verification-v1.8.3.json",
+      "bytes": 1339,
+      "sha256": "6225774e40ee74f0fe8c3970c7287af1d46fcacc3315d3934b23b8b292eee005"
+    },
+    {
+      "path": "verification-v1.8.json",
+      "bytes": 1134,
+      "sha256": "8a0d5b52fcc3612286e8bb6738440e3023ea2efab90097164c669a10ffa80b98"
+    }
+  ]
+}

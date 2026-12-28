@@ -1,0 +1,11 @@
+# BEGIN PASS canonical URLs (AdSense phase 1)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Keep direct index.html requests on the one public home URL; retain query strings.
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
+RewriteRule ^index\.html$ https://shihoshoshipass.com/ [R=301,L]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^shihoshoshipass\.com$ [NC]
+RewriteRule ^ https://shihoshoshipass.com%{REQUEST_URI} [R=301,L,NE]
+</IfModule>
+# END PASS canonical URLs (AdSense phase 1)

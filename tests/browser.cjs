@@ -43,10 +43,10 @@ const server = http.createServer((req,res) => {
       await page.evaluate(()=>navigator.serviceWorker.ready);await home();
       const saved=await snapshot();
       oldVersion=false;
-      await page.reload();await page.waitForFunction(()=>document.title.includes('v2.0.0')&&typeof window.v181ResumeProgress==='function');
+      await page.reload();await page.waitForFunction(()=>document.title.includes('司法書士PASS')&&typeof window.v181ResumeProgress==='function');
       assert.deepEqual(await snapshot(),saved,'existing history, preferences and every resume slot survive the upgrade');
     }
-    assert((await page.title()).includes('v2.0.0'));
+    assert((await page.title()).includes('司法書士PASS'));
     assert.equal(await page.locator('meta[name="google-adsense-account"]').getAttribute('content'),'ca-pub-8976067134459371');
     assert.equal(await page.locator('a[href="https://gyoseishoshipass.com/"]').count(),2);
     await subject('civil');await resume('ox');await answerOx();

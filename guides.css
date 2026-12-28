@@ -20,3 +20,12 @@
 .guide-footer{max-width:900px;margin:auto;padding:0 22px 32px;font-size:13px;line-height:1.9}.guide-footer nav{display:flex;flex-wrap:wrap;gap:12px 24px}
 .guide-home{border-top:1px solid #cbd8dc;padding-top:22px;margin:24px 0}.guide-home h2{font-size:20px}.guide-home h3{font-size:16px}.guide-home ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;padding-left:21px}.guide-home li{min-width:0}.guide-home a{line-height:1.8;display:inline-block;padding:3px 0}
 @media(max-width:600px){.guide-card-list{grid-template-columns:1fr}.guide-home ul{grid-template-columns:1fr}.guide-page main{padding:16px 10px}.guide-header{padding:18px 16px}.guide-article th,.guide-article td{padding:9px}.guide-article>section{margin-top:28px}}
+
+/* Shared public-site navigation; usable without JavaScript on every page. */
+.site-nav{display:flex;flex-wrap:wrap;gap:8px 18px;max-width:1040px;margin:0 auto;padding:14px 18px;line-height:1.8;background:#eef4f2;border-bottom:1px solid #c9d8d1;box-sizing:border-box}
+.site-nav a{display:inline-block;color:#164b65;font-size:14px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;min-height:28px}
+.site-nav a:focus-visible{outline:3px solid #b77d17;outline-offset:3px}.guide-header .site-nav{background:transparent;padding:14px 0 0;border:0}.guide-header .site-nav a{color:#fff}
+.home-orientation{border-bottom:1px solid #c9d8d1;padding-bottom:20px;margin-bottom:22px}.home-orientation p,.home-orientation li{line-height:1.9}.home-orientation h2{font-size:clamp(21px,4vw,27px);line-height:1.6}
+.start-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}.start-grid h3{font-size:17px}.start-grid ul,.start-grid ol{padding-left:22px}.start-grid a{color:#075d87;overflow-wrap:anywhere}
+.technical-info{font-size:12px;color:#647785;margin:12px 0}.technical-info summary{cursor:pointer}.next-reason{font-size:14px;color:#425665;margin:3px 0 0!important}
+@media(max-width:600px){.site-nav{gap:6px 14px;padding:12px}.site-nav a{font-size:13px}.start-grid{grid-template-columns:1fr;gap:4px}.home-orientation{padding-bottom:14px}}

@@ -16,7 +16,7 @@ html = html.replace(/\b(src|href)="([^"]+)"/g, (whole, attr, url) => {
 fs.writeFileSync(path.join(root, 'index.html'), html);
 const readingPages = JSON.parse(read('scripts/reading-pages.json'));
 // Keep article CSS URLs aligned with the precache, including an offline first visit.
-for (const page of readingPages) {
+for (const page of [...readingPages, 'privacy.html', 'contact.html', 'sources.html']) {
   const article = read(page).toString().replace(/href="guides\.css(?:\?v=[a-f0-9]+)?"/g,
     `href="${urls.get('guides.css')}"`);
   fs.writeFileSync(path.join(root, page), article);
