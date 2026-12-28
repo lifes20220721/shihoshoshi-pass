@@ -1,6 +1,6 @@
 {
-  "enabled": false,
-  "mode": "check",
+  "enabled": true,
+  "mode": "publish-internal",
   "package_name": "com.shihoshoshipass.app",
   "track": "internal",
   "version_code": 8,
@@ -10,8 +10,8 @@
   "referral_benefits_enabled": false,
   "version_name": "1.2.2",
   "connection_test_enabled": false,
-  "drive_file_id": "1HMtLyetybvrbQ7qnyDTQO5wUFcqnjYTg",
-  "sha256": "5179f9246cc9c512ba466b70e654a96af4cb8c5a340aa06c445a874d39ee2a03",
-  "size": 7232439,
-  "source_commit": "0a7a795e0dc81090e4a84e498bc6fd26bdef40b3"
+  "drive_file_id": "1mKCHnGJxxx2HHk7J_ZnfmTZvtsg9S5er",
+  "sha256": "c0a5d7070459fb57aec4a5d3fa9511cbd102050a7e08af423c11fc861649ef8f",
+  "size": 7239873,
+  "source_commit": "c6a952497ed4b1d82bac61087df54824e537361e"
 }
