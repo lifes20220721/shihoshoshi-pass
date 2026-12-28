@@ -1,4 +1,15 @@
 {
   "enabled": true,
-  "mode": "inspect"
+  "mode": "place-phase1",
+  "sourceCommit": "84adc6c9311e789b3867bfeebd8b31fc07aaa204",
+  "ciRun": 52320968973,
+  "artifactId": 18061605722,
+  "artifactBytes": 15197890,
+  "artifactSha256": "226188f5ee0eb1ff2e968dd98d82c354588ce462462da5f5f24dc0b4150c68ef",
+  "expectedHtaccess": {
+    "existed": true,
+    "sha256": "846b0ed1b115cf9d8f111528db0dc6c07df6bcfe0c0bc482bbbb98fa99cb4b85",
+    "bytes": 102,
+    "conflictingDirectives": false
+  }
 }
