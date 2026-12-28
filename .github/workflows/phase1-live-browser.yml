@@ -1,0 +1,41 @@
+name: Verify deployed phase-1 pages in browser
+on:
+  push:
+    branches: [codex/store-apps-preparation]
+    paths: ['tests/site-quality-live.cjs', 'scripts/phase1-live-request.json', '.github/workflows/phase1-live-browser.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.repository == 'lifes20220721/shihoshoshi-pass' && github.ref == 'refs/heads/codex/store-apps-preparation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - id: request
+        run: |
+          python - <<'PY'
+          import json,os
+          enabled=json.load(open('scripts/phase1-live-request.json')).get('enabled') is True
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:out.write('enabled='+str(enabled).lower()+'\n')
+          PY
+      - name: Prepare Chromium
+        if: steps.request.outputs.enabled == 'true'
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+          node -e "require('fs').appendFileSync(process.env.GITHUB_ENV, 'CHROMIUM_PATH=' + require('playwright').chromium.executablePath() + '\n')"
+      - name: Verify live mobile and desktop pages without changing production
+        if: steps.request.outputs.enabled == 'true'
+        run: node tests/site-quality-live.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: judicial-phase1-live-browser-${{ github.run_id }}
+          path: test-results/phase1-live/
+          if-no-files-found: ignore
