@@ -1,0 +1,62 @@
+name: Place approved judicial layout alignment
+on:
+  push:
+    branches: [codex/store-apps-preparation]
+    paths: ['scripts/layout-placement-request.json', 'scripts/place-layout.py', 'scripts/layout-baseline.json', 'tests/test_layout_placement.py', '.github/workflows/layout-placement.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: judicial-xs968799-reading-placement
+  cancel-in-progress: false
+jobs:
+  place:
+    if: github.repository == 'lifes20220721/shihoshoshi-pass' && github.ref == 'refs/heads/codex/store-apps-preparation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_*placement.py' -v
+      - name: Inspect or place exact approved layout release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          XSERVER_XS968799_FTP_PASSWORD: ${{ secrets.XSERVER_XS968799_FTP_PASSWORD }}
+        run: python scripts/place-layout.py --request scripts/layout-placement-request.json --output layout-placement-result.json
+      - id: request
+        run: |
+          python - <<'PY'
+          import json,os
+          r=json.load(open('scripts/layout-placement-request.json'))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as o:o.write('deployed='+str(r.get('enabled') is True and r.get('mode')=='place-layout').lower()+'\n')
+          PY
+      - name: Verify all 95 files over HTTPS
+        if: steps.request.outputs.deployed == 'true'
+        run: python scripts/verify-xserver-release.py layout-candidate/manifest.json --output layout-https.json
+      - name: Verify URLs, metadata, navigation and health
+        if: steps.request.outputs.deployed == 'true'
+        run: python scripts/verify-phase1-live.py --output layout-live.json
+      - name: Prepare live browser checks
+        if: steps.request.outputs.deployed == 'true'
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+          node -e "require('fs').appendFileSync(process.env.GITHUB_ENV, 'CHROMIUM_PATH=' + require('playwright').chromium.executablePath() + '\n')"
+      - name: Verify deployed layout and retained learning on mobile and desktop
+        if: steps.request.outputs.deployed == 'true'
+        run: node tests/layout-live.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: judicial-layout-placement-${{ github.run_id }}
+          path: |
+            layout-placement-result.json
+            layout-https.json
+            layout-live.json
+            layout-candidate/manifest.json
+            test-results/layout-live/
+          if-no-files-found: ignore

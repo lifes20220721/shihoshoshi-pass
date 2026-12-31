@@ -29,3 +29,11 @@
 .start-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}.start-grid h3{font-size:17px}.start-grid ul,.start-grid ol{padding-left:22px}.start-grid a{color:#075d87;overflow-wrap:anywhere}
 .technical-info{font-size:12px;color:#647785;margin:12px 0}.technical-info summary{cursor:pointer}.next-reason{font-size:14px;color:#425665;margin:3px 0 0!important}
 @media(max-width:600px){.site-nav{gap:6px 14px;padding:12px}.site-nav a{font-size:13px}.start-grid{grid-template-columns:1fr;gap:4px}.home-orientation{padding-bottom:14px}}
+
+/* Articles and trust pages use the reference's 900px shell and component rhythm. */
+:root{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",system-ui,sans-serif}
+.site-nav{max-width:900px;gap:8px 12px;padding:12px 18px;background:#f3f5f2}.site-nav a{min-height:44px;display:inline-flex;align-items:center;padding:6px 9px;border-radius:9px;line-height:1.7}.site-nav a:hover{background:#e4f4f1}
+.guide-header{padding:22px 18px 24px;background:linear-gradient(130deg,#0f304a,#173f5f)}.guide-header>div{max-width:864px}.guide-brand{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(25px,6vw,35px);letter-spacing:.04em}.guide-header .site-nav{max-width:864px;padding:14px 0 0;margin:0;gap:8px 12px}
+.guide-page main{max-width:900px;padding:18px}.guide-article{padding:20px;border-radius:16px;box-shadow:0 8px 30px rgba(23,63,95,.08)}.guide-article h1{font-size:clamp(24px,5vw,32px)}.guide-article p,.guide-article li,.guide-article dd{line-height:1.8}.guide-lead{font-size:16px}
+.guide-toc,.guide-related{border:1px solid #d7dfdc;background:#f2f7f7;border-radius:12px;padding:18px}.guide-kicker{font-size:11px;letter-spacing:.16em}.guide-footer{max-width:900px;padding:25px 18px 38px;line-height:1.8}.guide-footer nav{gap:6px 18px}.guide-footer nav a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:680px){.guide-header{padding:18px 14px}.guide-page main{padding:13px}.guide-article{padding:16px}.guide-header .site-nav{gap:6px 8px}.guide-header .site-nav a{font-size:13px}.guide-article>section{margin-top:28px}}

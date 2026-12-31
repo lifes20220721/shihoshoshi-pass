@@ -1,0 +1,187 @@
+{
+  "beforeCommit": "a87610d8a5e08291d10ca96ca1e246bbd1e877fb",
+  "articleHtmlSha256": {
+    "guides.html": "262632086a35016233dc1f3cb22e4f1236d4888369bf102a5d7626a89a95fe00",
+    "about.html": "91c58436478675adf2196e1fa2bd9c7971a55d8707bfcd026ef4f4579898176c",
+    "how-to-use.html": "937742e8e9b6fe20e581b75141afb040a902e88a67c64dc28b18ec139ee5c84f",
+    "install.html": "56c2eba8d5770207496f87649e4466bee3dea8d735c72441290a298100d76431",
+    "exam.html": "ecd8aaa72a6c8024243285036f3af249e04d76eb4a143929dc95bb0279938ab2",
+    "study-method.html": "c4cda93484e0327bb79da1cb227503213889bf7cd213eb3079725d8eaa70bd62",
+    "civil-law.html": "e596b6fad7bfda18345008079663b97f7f5b3c438d3f75b152fbf12d1c4e87fd",
+    "real-estate-registration.html": "2bf3e3c4e62b812cf926adc47f02a120e7bf15c604413e860d6d2a68d554cd90",
+    "company-commercial-registration.html": "b562d01f6ce545cab37048e6715285cff02ebcaddbc3601b0c74528105878362",
+    "constitution.html": "4ef5dc5ca37b9aa4395f737d42c823476c645abb941028b296e64d42cb4bb37c",
+    "criminal-law.html": "01b6a39bb812383adc1330214e681ef545374455f4b3b3500ecf315494cbeb94",
+    "civil-procedure.html": "602e8213f541a3939bfb8fe231bb9f832d9977c8602d3ffac741aa628c2b9f76",
+    "execution-preservation.html": "b5f24c68757d516d446da5eea3370dc17cfdaece40cd3fe8149795fa6d9a99f2",
+    "deposit-scrivener.html": "a7ce6f02746c351aef58c7d019453bcee22259e296f857e8fea390144dbd218c",
+    "contact.html": "fe0018165f0ec720a74218a7599e814deeab6cfc79d54cca2c8ab88baa6a92b2",
+    "sources.html": "f14c279536aa72bfa9ca10986bac493c148162565b8ada48d9e2ec361feef08c",
+    "privacy.html": "3e2001949fb8581588bb7b0997a1e90c8e9e2414de65d4a062b063b5207b8253"
+  },
+  "applicationSha256": {
+    "mobile/src/main.mjs": "8c977a3f4e79adabde57e054ebb35b728a3953c57992245dffb1395491e8ce4d",
+    "mobile/src/reviewer-access.mjs": "116d473f7e3375f5141f24c53cca7f1b71bb3554802a8dd5a60e566eaf1904e4",
+    "mobile/src/billing.mjs": "3639a33738bc62ab939d595440669c51662a6ec35dd4cf1432711fa2b2f68606",
+    "mobile/src/backup.mjs": "02115cb229fc8ec955e4ca090ef500aea6fc0a6ca06568d12474cf74de7028fe",
+    "mobile/android-templates/PassWindowInsets.java": "a48bd843e840d0a3458343339266469d6c5fa1bafe26280d008e729b6cb93f04"
+  },
+  "homeButtons": [
+    {
+      "handler": "v181ResumeProgress()",
+      "label": "▶ 続きから再開"
+    },
+    {
+      "handler": "v181DiscardProgress()",
+      "label": "途中位置を消す"
+    },
+    {
+      "handler": "openDashboard()",
+      "label": "🗂 科目・分野別に学ぶ"
+    },
+    {
+      "handler": "v14OpenLibrary()",
+      "label": "📖 科目別テキストを読む"
+    },
+    {
+      "handler": "startQuiz(false)",
+      "label": "✏️ 問題を解く"
+    },
+    {
+      "handler": "startQuiz(true)",
+      "label": "🔁 間違いを復習"
+    },
+    {
+      "handler": "startFive()",
+      "label": "📝 5肢択一に挑戦"
+    },
+    {
+      "handler": "v15OpenPastExam()",
+      "label": "📚 過去５年の過去問・解説"
+    },
+    {
+      "handler": "v17OpenCasebook()",
+      "label": "⚖ 頻出論点・判例ノート（22件）"
+    },
+    {
+      "handler": "v15OpenAmendments()",
+      "label": "⚖ 法改正の注釈"
+    },
+    {
+      "handler": "v13Review()",
+      "label": "🎯 苦手を自動復習"
+    },
+    {
+      "handler": "v13Analysis()",
+      "label": "📊 科目別成績"
+    },
+    {
+      "handler": "v13ExamSetup()",
+      "label": "⏱ 模擬試験"
+    },
+    {
+      "handler": "v13Plan()",
+      "label": "📅 学習計画"
+    },
+    {
+      "handler": "v13Backup()",
+      "label": "💾 バックアップ"
+    },
+    {
+      "handler": "v18InstallApp()",
+      "label": "📲 アプリとして追加"
+    },
+    {
+      "handler": "v18OpenInstallHelp()",
+      "label": "📱 追加方法"
+    },
+    {
+      "handler": "resetData()",
+      "label": "学習履歴を初期化"
+    },
+    {
+      "handler": "v15RevealPast()",
+      "label": "正答・解説を見る"
+    },
+    {
+      "handler": "v182PreviousPast()",
+      "label": "← 一つ前"
+    },
+    {
+      "handler": "v15NextPast()",
+      "label": "次の問題 →"
+    },
+    {
+      "handler": "v15OpenAmendments()",
+      "label": "法改正一覧"
+    },
+    {
+      "handler": "show('home')",
+      "label": "← ホームへ"
+    },
+    {
+      "handler": "v15OpenPastExam()",
+      "label": "過去問へ"
+    },
+    {
+      "handler": "show('home')",
+      "label": "ホームへ"
+    },
+    {
+      "handler": "show('home')",
+      "label": "← ホームへ"
+    },
+    {
+      "handler": "v182PreviousOx()",
+      "label": "← 一つ前"
+    },
+    {
+      "handler": "v183BackToText()",
+      "label": "← 元のテキストへ"
+    },
+    {
+      "handler": "nextQuestion()",
+      "label": "次の問題 →"
+    },
+    {
+      "handler": "show('home')",
+      "label": "ホームへ"
+    },
+    {
+      "handler": "v182PreviousFive()",
+      "label": "← 一つ前"
+    },
+    {
+      "handler": "v183BackToText()",
+      "label": "← 元のテキストへ"
+    },
+    {
+      "handler": "nextFive()",
+      "label": "次の問題 →"
+    },
+    {
+      "handler": "show('home')",
+      "label": "ホームへ"
+    },
+    {
+      "handler": "v13Leave()",
+      "label": "← ホームへ"
+    },
+    {
+      "handler": "show('home')",
+      "label": "← ホームへ"
+    },
+    {
+      "handler": "show('home')",
+      "label": "← ホームへ"
+    },
+    {
+      "handler": "v11Back()",
+      "label": "← 戻る"
+    },
+    {
+      "handler": "show('home')",
+      "label": "ホームへ"
+    }
+  ]
+}

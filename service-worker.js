@@ -1,12 +1,12 @@
 'use strict';
 // Generated service-worker.js is committed for direct GitHub Pages hosting.
 const CACHE_PREFIX = 'shihoshoshi-pass-';
-const CACHE_NAME = 'shihoshoshi-pass-v2-283d10b8ed3ff5cb';
+const CACHE_NAME = 'shihoshoshi-pass-v2-4e1a6d4149dde44d';
 const CORE_FILES = [
   "./",
   "./index.html",
-  "./styles.css?v=b42214165584cbc5",
-  "./guides.css?v=8b206692897ba97a",
+  "./styles.css?v=dc9f27699f3be6e8",
+  "./guides.css?v=90c0fce4236d0729",
   "./data/init.js?v=2bdf270fb90267a1",
   "./data/base.js?v=6932faa0f00981d6",
   "./data/subjects.js?v=a92f522df13f9e19",
