@@ -1,0 +1,56 @@
+[
+  {
+    "site": "gyosei",
+    "file": "index.html",
+    "sha256": "28791aefa29e949828565717bcd1c0530fe4ca945007ef81b8c2f0c2a49ba3d3",
+    "matchesRepository": true
+  },
+  {
+    "site": "gyosei",
+    "file": "privacy.html",
+    "sha256": "ddd83db937d1f51fc75159c9ae331c412e5594fa72dc2bc0d3bb80044795b68d",
+    "matchesRepository": true
+  },
+  {
+    "site": "gyosei",
+    "file": "styles.css",
+    "sha256": "97f2ad5a2a03a64be0a4c23a44bd0741f867100fb91abb19e15700635506bf8f",
+    "matchesRepository": true
+  },
+  {
+    "site": "gyosei",
+    "file": "contact.html",
+    "sha256": "906dfe499171d5182d24f8a2f1c1ac667fdde98d75664ebddb618fa7d86283cd",
+    "matchesRepository": true
+  },
+  {
+    "site": "gyosei",
+    "file": "guides.css",
+    "sha256": "39560cbdcbb4ff07650876943978f26c672ed76feecb6bc22fffe033592563bc",
+    "matchesRepository": true
+  },
+  {
+    "site": "shihoshi",
+    "file": "index.html",
+    "sha256": "bd86b649d0bddae19fb630aaacf5319a95d58d67d898a5d148595f09d89e3b62",
+    "matchesRepository": true
+  },
+  {
+    "site": "shihoshi",
+    "file": "styles.css",
+    "sha256": "b42214165584cbc5a67c9d4bf7eba97ff31f4934e4490ba9c11cb1f8f2488fd7",
+    "matchesRepository": true
+  },
+  {
+    "site": "shihoshi",
+    "file": "contact.html",
+    "sha256": "c0ae339c90bfbe701296a8b83e1ff6a1a048aa898a267930466984429c86ecdd",
+    "matchesRepository": true
+  },
+  {
+    "site": "shihoshi",
+    "file": "guides.css",
+    "sha256": "8b206692897ba97a6124c54acaf1066bb6526345a49b0a665f10d3a441d93f31",
+    "matchesRepository": true
+  }
+]

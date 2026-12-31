@@ -1,6 +1,6 @@
 {
-  "enabled": false,
-  "mode": "publish-internal",
+  "enabled": true,
+  "mode": "check",
   "package_name": "com.shihoshoshipass.app",
   "track": "internal",
   "version_code": 8,
