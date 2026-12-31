@@ -67,6 +67,8 @@ for(const[id,app]of Object.entries(apps)) {
   for(const s of sample.subjects)for(const q of s.questions)if(!q.text||![0,1].includes(q.answer)||!q.explanation)throw Error('Invalid sample '+q.id);
   fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
   for(const file of ['index.html','app.css','study-bridge.js'])fs.copyFileSync(path.join(root,'src',file),path.join(out,file));
+  const shell=path.join(out,'index.html');fs.writeFileSync(shell,fs.readFileSync(shell,'utf8').replace('__PASS_APP_CLASS__','pass-'+id).replace('__PASS_APP_MARK__',id==='shihoshoshi'?'司':'六'));
+
   await build({entryPoints:[path.join(root,'src/main.mjs')],bundle:true,outfile:path.join(out,'app.js'),format:'iife',target:['safari15','chrome100'],plugins:[{name:'app-data',setup(b){
     b.onResolve({filter:/^(app-config|sample-data)$/},args=>({path:args.path,namespace:'generated'}));
     b.onLoad({filter:/.*/,namespace:'generated'},args=>({contents:JSON.stringify(args.path==='app-config'?config:sample),loader:'json'}));

@@ -1,4 +1,4 @@
-"""Publish only the approved normal v8 bundle to internal; preserve every other track."""
+"""Publish only the approved normal v9 bundle to internal; preserve every other track."""
 import argparse
 import io
 import json
@@ -41,12 +41,12 @@ def verify_normal_payload(data):
 
 
 def run(config, client):
-    if config.get('package_name') != PACKAGE or config.get('track') != 'internal' or config.get('version_code') != 8:
-        raise SafeError('Only the approved judicial internal version 8 is supported')
-    if config.get('mode') not in ('check', 'publish-internal') or config.get('previous_internal_versions') != ['7']:
+    if config.get('package_name') != PACKAGE or config.get('track') != 'internal' or config.get('version_code') != 9:
+        raise SafeError('Only the approved judicial internal version 9 is supported')
+    if config.get('mode') not in ('check', 'publish-internal') or config.get('previous_internal_versions') != ['8']:
         raise SafeError('Unexpected internal-release request')
-    if config.get('referral_benefits_enabled') is not False or config.get('connection_test_enabled') is not False or config.get('version_name') != '1.2.2':
-        raise SafeError('Expected normal 1.2.2 with referral benefits and connection UI disabled')
+    if config.get('referral_benefits_enabled') is not False or config.get('connection_test_enabled') is not False or config.get('version_name') != '1.2.3':
+        raise SafeError('Expected normal 1.2.3 with referral benefits and connection UI disabled')
     publish = config['mode'] == 'publish-internal'
     if publish:
         if not re.fullmatch(r'[a-f0-9]{64}', config.get('sha256', '')) or not re.fullmatch(r'[A-Za-z0-9_-]{10,100}', config.get('drive_file_id', '')):
@@ -65,11 +65,11 @@ def run(config, client):
         versions = [str(config['version_code'])]
         existing = next((b for b in bundles if str(b['versionCode']) == versions[0]), None)
         if existing and publish and existing.get('sha256', '').lower() != config['sha256']:
-            raise SafeError('Version 8 is already assigned to another bundle')
+            raise SafeError('Version 9 is already assigned to another bundle')
         already = len(releases) == 1 and releases[0].get('status') == 'completed' and releases[0].get('versionCodes') == versions
         previous_ok = len(releases) == 1 and releases[0].get('status') == 'completed' and releases[0].get('versionCodes') == config['previous_internal_versions']
         if not already and not previous_ok:
-            raise SafeError('The internal release is not the expected completed version 7; no changes committed')
+            raise SafeError('The internal release is not the expected completed version 8; no changes committed')
         all_versions = [int(b['versionCode']) for b in bundles] + [int(v) for t in tracks for r in t.get('releases', []) for v in r.get('versionCodes', [])]
         if not existing and any(v >= config['version_code'] for v in all_versions):
             raise SafeError('A newer version code already exists; no changes committed')
@@ -94,8 +94,8 @@ def run(config, client):
                 uploaded = json.loads(uploaded)
             if int(uploaded.get('versionCode', -1)) != config['version_code'] or uploaded.get('sha256', '').lower() != config['sha256']:
                 raise SafeError('Uploaded version or checksum mismatch')
-        release = {'name': '司法書士PASS 1.2.2 - 学習ガイド・運営情報の案内を更新', 'versionCodes': versions, 'status': 'completed',
-                   'releaseNotes': [{'language': 'ja-JP', 'text': '学習ガイドへの入口、運営・出典情報、Web版とアプリ版のプライバシー案内を整備しました。同梱ホームの案内も更新しています。審査用アクセスの位置・文言・経路、購入・復元、学習履歴、システムバー対策は維持しています。'}]}
+        release = {'name': '司法書士PASS 1.2.3 - レイアウトを統一', 'versionCodes': versions, 'status': 'completed',
+                   'releaseNotes': [{'language': 'ja-JP', 'text': 'Web版とアプリのヘッダー・カード・ボタン・余白を行政書士PASSに近い見た目に揃えました。教材、問題、購入・復元、審査用アクセス、学習履歴とシステムバー対策は維持しています。'}]}
         client.request('PUT', base + '/tracks/internal', {'track': 'internal', 'releases': [release]})
         updated = client.request('GET', base + '/tracks').get('tracks', [])
         if snapshot_other_tracks(updated) != others:

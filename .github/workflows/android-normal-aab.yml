@@ -41,32 +41,45 @@ jobs:
           npm run build
           node tests/reviewer-ui.cjs
           node scripts/verify-normal-web.mjs
+      - name: Prepare browser verification tools
+        working-directory: .
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+          node -e "require('fs').appendFileSync(process.env.GITHUB_ENV, 'CHROMIUM_PATH=' + require('playwright').chromium.executablePath() + '\n')"
+      - name: Verify Web and app layout, retained routes and both app learning flows
+        working-directory: .
+        env:
+          PASS_LAYOUT_REQUIRE_APP: 'true'
+        run: |
+          node tests/layout-browser.cjs
+          npm --prefix mobile run test:browser
       - run: npm run native -- shihoshoshi android
       - run: node scripts/prepare-normal-android.mjs
       - run: bash native/shihoshoshi/android/gradlew --no-daemon --console=plain -p native/shihoshoshi/android bundleRelease
       - name: Collect unsigned bundle and provenance
         run: |
-          mkdir -p out/normal-v8
-          cp native/shihoshoshi/android/app/build/outputs/bundle/release/app-release.aab out/normal-v8/unsigned.aab
-          cp native/shihoshoshi/android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml out/normal-v8/AndroidManifest.xml
-          cp apps.json review-access.public.json normal-release.json out/normal-v8/
-          tar -czf out/normal-v8/built-web-assets.tar.gz -C dist/shihoshoshi .
+          mkdir -p out/normal-v9
+          cp native/shihoshoshi/android/app/build/outputs/bundle/release/app-release.aab out/normal-v9/unsigned.aab
+          cp native/shihoshoshi/android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml out/normal-v9/AndroidManifest.xml
+          cp apps.json review-access.public.json normal-release.json out/normal-v9/
+          tar -czf out/normal-v9/built-web-assets.tar.gz -C dist/shihoshoshi .
           python - <<'PY'
           import json, subprocess
           from pathlib import Path
           release = json.loads(Path('normal-release.json').read_text())
-          Path('out/normal-v8/build-provenance.json').write_text(json.dumps({
+          Path('out/normal-v9/build-provenance.json').write_text(json.dumps({
             'repository':'lifes20220721/shihoshoshi-pass',
             'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
             **release, 'released':False,
             'purpose':'Normal build; authorized distribution to internal test only'
           },indent=2)+'\n')
           PY
-          cd out/normal-v8
+          cd out/normal-v9
           sha256sum unsigned.aab AndroidManifest.xml apps.json review-access.public.json normal-release.json built-web-assets.tar.gz build-provenance.json > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
-          name: shihoshoshi-normal-v8-unsigned
-          path: mobile/out/normal-v8/
+          name: shihoshoshi-normal-v9-unsigned
+          path: mobile/out/normal-v9/
           if-no-files-found: error
           retention-days: 30

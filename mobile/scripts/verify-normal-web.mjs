@@ -19,3 +19,8 @@ for(const marker of ['readingGuides','examGuide','subjectGuides','sourcePolicy',
 const study = fs.readFileSync(new URL('dist/shihoshoshi/study/index.html', root), 'utf8');
 if(!study.includes('site-nav') || !study.includes('app-icons/') || study.includes('google-adsense-account'))throw Error('Expected revised study home without advertisement setup');
 console.log('App guide links, separate privacy policies and updated bundled home verified.');
+
+const shell=fs.readFileSync(new URL('dist/shihoshoshi/index.html',root),'utf8');
+if(!shell.includes('class="pass-shihoshoshi"')||!shell.includes('app-monogram')||shell.includes('__PASS_APP_'))throw Error('Expected resolved judicial shell and brand');
+if(!study.includes('id="study-menu"')||!study.includes('class="home-view"'))throw Error('Expected aligned bundled home');
+console.log('Aligned app and study layout verified; reviewer/billing source unchanged.');

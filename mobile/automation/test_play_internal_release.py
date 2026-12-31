@@ -14,9 +14,9 @@ class FakeGoogle:
     def __init__(self, config, data):
         self.config, self.data = config, data
         self.calls = []
-        self.bundles = [{'versionCode': 7, 'sha256': '7' * 64}]
+        self.bundles = [{'versionCode': 8, 'sha256': '8' * 64}]
         self.tracks = [{'track': 'production', 'releases': []}, {'track': 'internal', 'releases': [
-            {'name': 'internal v7', 'versionCodes': ['7'], 'status': 'completed'}]}]
+            {'name': 'internal v8', 'versionCodes': ['8'], 'status': 'completed'}]}]
         self.edited = copy.deepcopy(self.tracks)
         self.fail_commit = False
         self.unsupported_flag = False
@@ -34,7 +34,7 @@ class FakeGoogle:
         if method == 'GET' and 'drive/v3/files/' in url:
             return self.data
         if method == 'POST' and '/bundles?uploadType=media' in url:
-            row = {'versionCode': 8, 'sha256': self.config['sha256']}
+            row = {'versionCode': 9, 'sha256': self.config['sha256']}
             self.bundles.append(row)
             return json.dumps(row).encode()
         if method == 'PUT' and url.endswith('/tracks/internal'):
@@ -62,8 +62,8 @@ class FakeGoogle:
 class InternalReleaseTests(unittest.TestCase):
     def setUp(self):
         self.data, self.config = fixture()
-        self.config.update(version_code=8, version_name='1.2.2', connection_test_enabled=False, package_name=module.PACKAGE, track='internal',
-                           mode='publish-internal', previous_internal_versions=['7'],
+        self.config.update(version_code=9, version_name='1.2.3', connection_test_enabled=False, package_name=module.PACKAGE, track='internal',
+                           mode='publish-internal', previous_internal_versions=['8'],
                            referral_benefits_enabled=False)
         buffer = io.BytesIO(self.data)
         with zipfile.ZipFile(buffer, 'a') as archive:
@@ -97,7 +97,7 @@ class InternalReleaseTests(unittest.TestCase):
         self.assertFalse(any(method == 'PUT' for method, _, _ in self.client.calls))
 
     def test_wrong_bundle_hash_stops(self):
-        self.client.bundles.append({'versionCode': 8, 'sha256': '0' * 64})
+        self.client.bundles.append({'versionCode': 9, 'sha256': '0' * 64})
         with self.assertRaises(module.SafeError):
             module.run(self.config, self.client)
         self.assertFalse(any(method == 'PUT' for method, _, _ in self.client.calls))
@@ -117,8 +117,8 @@ class InternalReleaseTests(unittest.TestCase):
         self.assertTrue(commits[0].endswith('?changesNotSentForReview=true'))
 
     def test_retry_same_registered_release_is_idempotent(self):
-        self.client.bundles.append({'versionCode': 8, 'sha256': self.config['sha256']})
-        self.client.tracks[1]['releases'][0]['versionCodes'] = ['8']
+        self.client.bundles.append({'versionCode': 9, 'sha256': self.config['sha256']})
+        self.client.tracks[1]['releases'][0]['versionCodes'] = ['9']
         result = module.run(self.config, self.client)
         self.assertTrue(result['already_available'])
         self.assertFalse(any(method == 'PUT' for method, _, _ in self.client.calls))
@@ -157,7 +157,7 @@ class InternalReleaseTests(unittest.TestCase):
         self.assertFalse(any(method == 'PUT' for method, _, _ in self.client.calls))
 
     def test_newer_closed_track_version_stops_before_upload(self):
-        self.client.tracks.append({'track':'alpha', 'releases':[{'versionCodes':['9'], 'status':'draft'}]})
+        self.client.tracks.append({'track':'alpha', 'releases':[{'versionCodes':['10'], 'status':'draft'}]})
         with self.assertRaisesRegex(module.SafeError, 'newer version code'):
             module.run(self.config, self.client)
         self.assertFalse(any(method == 'PUT' or '/bundles?upload' in url for method, url, _ in self.client.calls))
