@@ -1,4 +1,9 @@
 {
   "enabled": true,
-  "mode": "inspect"
+  "mode": "place-layout",
+  "sourceCommit": "adc0ad01598f553acecfc6d3da16ef54a84843cc",
+  "ciRun": 52929292142,
+  "artifactId": 18314003729,
+  "artifactBytes": 15201297,
+  "artifactSha256": "c56b8f658acb225ab320467dc5dcfb61f868c74d51ef6bd1908fff8659d47d1d"
 }
